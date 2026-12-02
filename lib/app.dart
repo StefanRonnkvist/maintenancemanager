@@ -332,25 +332,6 @@ class _MainTabPageState extends State<MainTabPage>
     return style ?? Theme.of(context).textTheme.titleSmall!;
   }
 
-  // Width the scrollable bar needs: one icon slot + label + padding per tab.
-  double _requiredTabWidth(BuildContext context) {
-    final textScaler = MediaQuery.textScalerOf(context);
-    final textStyle = _tabTextStyle(context);
-    return _tabs.fold<double>(0, (sum, tab) {
-      final painter = TextPainter(
-        text: TextSpan(text: tab.label, style: textStyle),
-        textDirection: TextDirection.ltr,
-        textScaler: textScaler,
-        maxLines: 1,
-      )..layout();
-      // kTabHeight-sized icon slot plus the label and symmetric label padding.
-      final tabWidth =
-          kMinInteractiveDimension + painter.width + (_tabPaddingPerSide * 2);
-      painter.dispose();
-      return sum + tabWidth;
-    });
-  }
-
   // Width the equal-share bar needs: every tab as wide as the widest label,
   // since a fixed tab slot is as wide as its own content.
   double _requiredEqualWidth(BuildContext context) {
@@ -376,10 +357,9 @@ class _MainTabPageState extends State<MainTabPage>
     return LayoutBuilder(
       builder: (context, constraints) {
         final available = constraints.maxWidth;
-        // Prefer equal-width (non-scrollable) tabs when every slot fits, else
-        // fall back to a scrollable bar so no label is clipped.
-        final fits = _requiredEqualWidth(context) <= available &&
-            _requiredTabWidth(context) <= available;
+        // Equal-width tabs need one slot per tab, each as wide as the widest
+        // label. When they do not fit, scroll instead of clipping a label.
+        final fits = _requiredEqualWidth(context) <= available;
         return Scaffold(
           appBar: AppBar(
             title: const Text('Maintenance Manager'),

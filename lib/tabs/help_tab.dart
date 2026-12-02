@@ -9,7 +9,7 @@ class HelpTab extends StatelessWidget {
     _HelpSection(
       title: 'Getting started',
       icon: Icons.start_outlined,
-      content: 'Use the tabs along the top to move between Equipment, Spare Parts, Work Order, People, Business, Information, Message, Application DB, and Help. Management forms start collapsed; tap a form heading to expand it. Tap a saved row to open it for editing where supported. Open Settings to choose System, Dark, or Light appearance, or drag items in Tab order to customize navigation. Tab order is saved on this device; appearance is not saved and resets to Dark when the app restarts. The app opens on Application DB each time it starts.',
+      content: 'Use the tabs along the top to move between Equipment, Spare Parts, Work Order, People, Business, Information, Message, Application DB, and Help. The tab bar shares the width evenly between tabs; when the window is too narrow for every label, the bar scrolls sideways and tabs can be dragged with a mouse wheel, trackpad, or touch. Management forms start collapsed; tap a form heading to expand it, and tap it again to fold it away. Tap a saved row to open it for editing where supported. Open Settings in the upper-right corner to choose System, Dark, or Light appearance, or drag items in Tab order to customize navigation. Tab order is saved on this device; appearance is not saved and resets to Dark when the app restarts. The app opens on Application DB each time it starts.',
     ),
     _HelpSection(
       title: 'Equipment',
@@ -24,7 +24,7 @@ class HelpTab extends StatelessWidget {
     _HelpSection(
       title: 'Work Order',
       icon: Icons.assignment_outlined,
-      content: 'Expand Work order details, then choose a saved business and one of its locations to display its address, direct phone, and nearest airport. Select equipment associated with that business and location, review people at the selected location and people associated with Principle businesses, choose a component category and component, and add notes. Save Work Order creates a numbered local record. Open a row in Saved Work Orders or Completed Work Orders to edit and print it, or mark it complete/reopen it. Work orders can also be imported or exported in Application DB → Work Order.',
+      content: 'Expand Work order details, then choose a saved business and one of its locations to display its address, direct phone, and nearest airport. Select equipment associated with that business and location, review people at the selected location and people associated with Principle businesses, choose a component category and component, and add notes. Save Work Order creates a numbered local record. Open a row in Saved Work Orders or Completed Work Orders to edit and print it, or mark it complete/reopen it. Printing renders the work order to a PDF on this device and opens the system print dialog, including Save as PDF, so no document is uploaded. Work orders can also be imported or exported in Application DB → Work Order.',
     ),
     _HelpSection(
       title: 'People and Business',
@@ -49,7 +49,7 @@ class HelpTab extends StatelessWidget {
     _HelpSection(
       title: 'Settings and Information',
       icon: Icons.settings_outlined,
-      content: 'Open Settings in the upper-right corner to choose System, Dark, or Light appearance, or drag items in Tab order to rearrange navigation. Tab order is saved on this device, while appearance resets to Dark when the app restarts. Information contains Contact and Submissions. Contact sends your name, return email, question, app/package version and build details, and platform and screen-layout diagnostics to the configured support service. Submissions fetches responses for this app from the support service when available. Review the Contact form and avoid including sensitive information.'
+      content: 'Open Settings in the upper-right corner to choose System, Dark, or Light appearance, or drag items in Tab order to rearrange navigation. Tab order is saved on this device, while appearance resets to Dark when the app restarts. Information contains Contact, Submissions, and Privacy. Contact sends your name, return email, question, app/package version and build details, and platform and screen-layout diagnostics to the configured support service. Submissions fetches responses for this app from the support service when available. Review the Contact form and avoid including sensitive information. Privacy explains what the app stores, how records and support messages are handled, and that no analytics or advertising data is collected; the effective date shown there matches the installed build.'
     ),
   ];
 

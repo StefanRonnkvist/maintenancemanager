@@ -17,7 +17,7 @@
       "dependsOrder": "sequence",
       "dependsOn": [
         "flutter: pub upgrade",
-        "Flutter: Pub Upgrade Major Versions",
+        "Flutter: Pub Upgrade",
         "Flutter: Pub Outdated",
         "Flutter: Pub Get"
       ],
@@ -95,7 +95,7 @@
         "-ExecutionPolicy",
         "Bypass",
         "-File",
-        "tool/preclean_android_release_locks.ps1"
+        "scripts/cleanup-android-outputs.ps1"
       ],
       "presentation": {
         "reveal": "never",
