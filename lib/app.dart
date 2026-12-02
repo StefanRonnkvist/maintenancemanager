@@ -322,28 +322,93 @@ class _MainTabPageState extends State<MainTabPage>
     super.dispose();
   }
 
+  // Space reserved on each side of a label so icons/labels do not touch.
+  static const double _tabPaddingPerSide = 12;
+
+  // Sums the natural width of every tab (icon slot + label + padding) and
+  // compares it with the available bar width.
+  TextStyle _tabTextStyle(BuildContext context) {
+    final style = Theme.of(context).tabBarTheme.labelStyle;
+    return style ?? Theme.of(context).textTheme.titleSmall!;
+  }
+
+  // Width the scrollable bar needs: one icon slot + label + padding per tab.
+  double _requiredTabWidth(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
+    final textStyle = _tabTextStyle(context);
+    return _tabs.fold<double>(0, (sum, tab) {
+      final painter = TextPainter(
+        text: TextSpan(text: tab.label, style: textStyle),
+        textDirection: TextDirection.ltr,
+        textScaler: textScaler,
+        maxLines: 1,
+      )..layout();
+      // kTabHeight-sized icon slot plus the label and symmetric label padding.
+      final tabWidth =
+          kMinInteractiveDimension + painter.width + (_tabPaddingPerSide * 2);
+      painter.dispose();
+      return sum + tabWidth;
+    });
+  }
+
+  // Width the equal-share bar needs: every tab as wide as the widest label,
+  // since a fixed tab slot is as wide as its own content.
+  double _requiredEqualWidth(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
+    final textStyle = _tabTextStyle(context);
+    var widest = 0.0;
+    for (final tab in _tabs) {
+      final painter = TextPainter(
+        text: TextSpan(text: tab.label, style: textStyle),
+        textDirection: TextDirection.ltr,
+        textScaler: textScaler,
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+      painter.dispose();
+    }
+    final slot = kMinInteractiveDimension + widest + (_tabPaddingPerSide * 2);
+    return slot * _tabs.length;
+  }
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('Maintenance Manager'),
-      actions: [
-        IconButton(
-          tooltip: 'Settings',
-          icon: const Icon(Icons.settings_outlined),
-          onPressed: _openSettings,
-        ),
-      ],
-      bottom: TabBar(
-        controller: _controller,
-        isScrollable: true,
-        tabs: _tabs.map((tab) => AppTabItem(tab: tab)).toList(),
-      ),
-    ),
-    body: _tabOrderLoaded
-        ? TabBarView(
-            controller: _controller,
-            children: _tabs.map(_pageForTab).toList(),
-          )
-        : const Center(child: CircularProgressIndicator()),
-  );
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final available = constraints.maxWidth;
+        // Prefer equal-width (non-scrollable) tabs when every slot fits, else
+        // fall back to a scrollable bar so no label is clipped.
+        final fits = _requiredEqualWidth(context) <= available &&
+            _requiredTabWidth(context) <= available;
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Maintenance Manager'),
+            actions: [
+              IconButton(
+                tooltip: 'Settings',
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: _openSettings,
+              ),
+            ],
+            bottom: TabBar(
+              controller: _controller,
+              isScrollable: !fits,
+              // Keep the scrollable bar aligned with the full-width bar.
+              tabAlignment: fits ? null : TabAlignment.start,
+              labelPadding: const EdgeInsets.symmetric(
+                horizontal: _tabPaddingPerSide,
+              ),
+              tabs: _tabs.map((tab) => AppTabItem(tab: tab)).toList(),
+            ),
+          ),
+          body: _tabOrderLoaded
+              ? TabBarView(
+                  controller: _controller,
+                  children: _tabs.map(_pageForTab).toList(),
+                )
+              : const Center(child: CircularProgressIndicator()),
+        );
+      },
+    );
+  }
 }
