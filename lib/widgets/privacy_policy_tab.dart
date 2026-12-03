@@ -2,13 +2,24 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_metadata.dart';
 
-/// Privacy tab showing the privacy policy adapted for Maintenance Manager.
+/// A titled policy block. [paragraphs] render as body text; when [bullets] is
+/// true each paragraph is shown as its own list item (used for the projects
+/// the policy covers).
+class _PolicySection {
+  const _PolicySection(this.title, this.paragraphs, {this.bullets = false});
+
+  final String title;
+  final List<String> paragraphs;
+  final bool bullets;
+}
+
+/// Privacy tab showing the StefanRonnkvist.com privacy policy and warranty
+/// information, adapted for Maintenance Manager.
 ///
-/// Note: several policy paragraphs use string interpolation with values such
-/// as `$appName`, `$appPackageName` and `$appVersion`. Those names must be
-/// added to the scope of this library (e.g. by `import '../app/app_metadata.dart';`
-/// alongside the metadata constants) before this file will compile; in
-/// particular `const` paragraph lists cannot interpolate non-const values.
+/// The sections, headings and wording mirror the document published at
+/// https://privacy.stefanronnkvist.com/ so the in-app copy and the web copy
+/// stay aligned. Only the app name, package and website are interpolated so
+/// the page always describes the running binary.
 class PrivacyPolicyTab extends StatelessWidget {
   const PrivacyPolicyTab({
     super.key,
@@ -29,16 +40,66 @@ class PrivacyPolicyTab extends StatelessWidget {
   /// build, so it always matches the date the binary was produced.
   final String? effectiveDate;
 
+  /// Policy sections in the same order as the published page. The projects
+  /// block lists package names derived from each project's first web address.
+  static const List<_PolicySection> _sections = [
+    _PolicySection('Information Collection', [
+      'This service may collect information that you provide directly, such '
+          'as your name, email address, and the contents of messages you send '
+          'through a contact form.',
+    ]),
+    _PolicySection('Data Storage', [
+      'All storage is local to your device. Nothing is stored remotely, and '
+          'no data is uploaded to a server or any cloud service.',
+    ]),
+    _PolicySection('How Information Is Used', [
+      'Information you provide is used to respond to inquiries, maintain the '
+          'service, and improve its content and functionality.',
+    ]),
+    _PolicySection('Information Sharing', [
+      'Personal information is not sold or rented. It may be disclosed when '
+          'required by law or when necessary to protect the service and its '
+          'users.',
+    ]),
+    _PolicySection('Third-Party Services', [
+      'No third-party services are used. Because no third-party services are '
+          'involved, no data is collected by or shared with third parties.',
+    ]),
+    _PolicySection('Projects', [
+      'This policy applies to each of the following projects. Package names '
+          'are derived from the first web address of each project.',
+      'Grammar Study — com.stefanronnkvist.grammarstudy',
+      'Math Simple — com.stefanronnkvist.mathsimple',
+      'Number Pick — com.stefanronnkvist.numberpick',
+      'Airline Investor — com.stefanronnkvist.airlineinvestor',
+      'Play Poker — com.stefanronnkvist.playpoker',
+      'Square Number — com.stefanronnkvist.squarenumber',
+      'Shuffle Master — com.stefanronnkvist.shufflemaster',
+      'Maintenance Manager — com.stefanronnkvist.maintenancemanager',
+      'Image Resize — com.stefanronnkvist.imageresize',
+    ], bullets: true),
+    _PolicySection('Warranty Disclaimer', [
+      'The service and its content are provided as is, without warranties of '
+          'any kind. Availability, accuracy, and fitness for a particular '
+          'purpose are not guaranteed.',
+    ]),
+    _PolicySection('Policy Changes', [
+      'This policy may be updated periodically. Any changes will be shown on '
+          'this page with a revised effective date.',
+    ]),
+    _PolicySection('Contact', [
+      'Questions about this policy? Reach out through the contact details on '
+          '$appWebsite.',
+      'This policy covers $appName (package $appPackageName, version '
+          '$appVersion) and is maintained by $appCompanyName.',
+    ]),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final headingColor = isDark
-        ? const Color(0xFFE6E1E5)
-        : const Color(0xFF1C1B1F);
-    final bodyColor = isDark
-        ? const Color(0xFFCAC4D0)
-        : const Color(0xFF49454F);
+    final headingColor = theme.colorScheme.onSurface;
+    final bodyColor = theme.colorScheme.onSurfaceVariant;
     final effectiveDate = this.effectiveDate ?? resolveBuildDate();
 
     final body = SingleChildScrollView(
@@ -69,99 +130,12 @@ class PrivacyPolicyTab extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
               ],
-              _Section(
-                title: 'Overview',
-                headingColor: headingColor,
-                bodyColor: bodyColor,
-                paragraphs: const [
-                  'Maintenance Manager is a locally stored maintenance record '
-                      'manager for equipment, spare parts, work orders, people '
-                      'and businesses. Records are kept on your device and '
-                      'exported only when you ask for a CSV file.',
-                ],
-              ),
-              _Section(
-                title: 'Information we collect',
-                headingColor: headingColor,
-                bodyColor: bodyColor,
-                paragraphs: const [
-                  'We do not collect, transmit or sell any personal data. '
-                      'There is no account, no analytics and no advertising in '
-                      'Maintenance Manager.',
-                  'Support questions you send from Information → Contact are '
-                      'submitted with the app version, build details and '
-                      'platform diagnostics you can review before sending.',
-                ],
-              ),
-              _Section(
-                title: 'How your records are used',
-                headingColor: headingColor,
-                bodyColor: bodyColor,
-                paragraphs: const [
-                  'Equipment, spare parts, work orders, people and business '
-                      'records are stored locally and used only to fill the '
-                      'forms and lists inside the app.',
-                  'Records leave your device only through features you start: '
-                      'CSV import/export, message drafts opened in your email '
-                      'app, or a support question you send.',
-                ],
-              ),
-              _Section(
-                title: 'Local storage',
-                headingColor: headingColor,
-                bodyColor: bodyColor,
-                paragraphs: const [
-                  'Records and your tab order are saved on this device. The '
-                      'appearance choice applies only while the app is '
-                      'running and resets when it restarts.',
-                  'Clearing app data or uninstalling may remove your records.',
-                ],
-              ),
-              _Section(
-                title: 'Third-party services',
-                headingColor: headingColor,
-                bodyColor: bodyColor,
-                paragraphs: const [
-                  'The app contacts the support service only when you submit '
-                      'a Contact question or load Submissions. It does not '
-                      'integrate third-party analytics, crash reporting or '
-                      'advertising SDKs.',
-                  'Opening an external link uses your system browser, which '
-                      'is governed by that browser privacy policy.',
-                ],
-              ),
-              _Section(
-                title: 'Children',
-                headingColor: headingColor,
-                bodyColor: bodyColor,
-                paragraphs: const [
-                  'The app is safe to use at any age and does not knowingly '
-                      'collect data from anyone, including children under 13.',
-                ],
-              ),
-              _Section(
-                title: 'Changes to this policy',
-                headingColor: headingColor,
-                bodyColor: bodyColor,
-                paragraphs: const [
-                  'If this policy changes, the effective date above is '
-                      'updated and the new version ships with the next release '
-                      'of the app.',
-                ],
-              ),
-              _Section(
-                title: 'Contact',
-                headingColor: headingColor,
-                bodyColor: bodyColor,
-                paragraphs: const [
-                  'Questions about privacy? Reach out through the contact '
-                      'details on $appWebsite.',
-                  'This policy is adapted from the general policy at '
-                      'https://privacy.stefanronnkvist.com/ and tailored to '
-                      '$appName (package name $appPackageName, version '
-                      '$appVersion, maintained by $appCompanyName).',
-                ],
-              ),
+              for (final section in _sections)
+                _Section(
+                  section: section,
+                  headingColor: headingColor,
+                  bodyColor: bodyColor,
+                ),
             ],
           ),
         ),
@@ -177,47 +151,57 @@ class PrivacyPolicyTab extends StatelessWidget {
   }
 }
 
-/// A titled block of policy paragraphs.
+/// A titled block of policy paragraphs, or a bulleted list when the section
+/// is marked [_PolicySection.bullets].
 class _Section extends StatelessWidget {
   const _Section({
-    required this.title,
+    required this.section,
     required this.headingColor,
     required this.bodyColor,
-    required this.paragraphs,
   });
 
-  final String title;
+  final _PolicySection section;
   final Color headingColor;
   final Color bodyColor;
-  final List<String> paragraphs;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final textStyle = theme.textTheme.bodyMedium?.copyWith(
+      color: bodyColor,
+      height: 1.5,
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
+            section.title,
             style: theme.textTheme.titleMedium?.copyWith(
               color: headingColor,
               fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 8),
-          for (final paragraph in paragraphs)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(
-                paragraph,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: bodyColor,
-                  height: 1.5,
+          if (section.bullets)
+            for (final item in section.paragraphs)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('•  ', style: textStyle),
+                    Expanded(child: Text(item, style: textStyle)),
+                  ],
                 ),
+              )
+          else
+            for (final paragraph in section.paragraphs)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(paragraph, style: textStyle),
               ),
-            ),
         ],
       ),
     );
