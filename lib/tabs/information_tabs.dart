@@ -2,15 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../contact/contact_page.dart';
 import '../contact/submissions_csv_page.dart';
-import '../widgets/privacy_policy_tab.dart';
 
-/// Groups support contact, app-specific submissions and the privacy policy.
+/// Groups support contact and app-specific submissions.
 class InformationTabs extends StatelessWidget {
   const InformationTabs({super.key});
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
-    length: 3,
+    length: 2,
     child: Column(
       children: [
         const Material(
@@ -19,7 +18,6 @@ class InformationTabs extends StatelessWidget {
             tabs: [
               Tab(icon: Icon(Icons.contact_support_outlined), text: 'Contact'),
               Tab(icon: Icon(Icons.receipt_long_outlined), text: 'Submissions'),
-              Tab(icon: Icon(Icons.privacy_tip_outlined), text: 'Privacy'),
             ],
           ),
         ),
@@ -33,11 +31,6 @@ class InformationTabs extends StatelessWidget {
                 wrapInScaffold: false,
               ),
               SubmissionsCsvCardsView(),
-              // The parent already labels the section, so skip the duplicate heading.
-              const PrivacyPolicyTab(
-                usePageScaffold: false,
-                showHeading: false,
-              ),
             ],
           ),
         ),

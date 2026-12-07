@@ -11,6 +11,7 @@ enum AppTab {
   message,
   applicationDb,
   help,
+  privacy,
 }
 
 /// Presentation metadata used to render a tab's title and icon consistently.
@@ -25,6 +26,7 @@ extension AppTabPresentation on AppTab {
     AppTab.message => 'Message',
     AppTab.applicationDb => 'Application DB',
     AppTab.help => 'Help',
+    AppTab.privacy => 'Privacy',
   };
 
   IconData get icon => switch (this) {
@@ -37,5 +39,6 @@ extension AppTabPresentation on AppTab {
     AppTab.message => Icons.message_outlined,
     AppTab.applicationDb => Icons.storage_outlined,
     AppTab.help => Icons.help_outline,
+    AppTab.privacy => Icons.privacy_tip_outlined,
   };
 }

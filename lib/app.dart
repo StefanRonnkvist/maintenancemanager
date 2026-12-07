@@ -14,6 +14,7 @@ import 'tabs/application_db_tab.dart';
 import 'tabs/message_tab.dart';
 import 'tabs/work_order_tab.dart';
 import 'widgets/app_tab_item.dart';
+import 'widgets/privacy_kit.dart';
 
 /// Appearance choices exposed in the Settings bottom sheet.
 enum AppThemeMode { system, dark, light }
@@ -301,6 +302,7 @@ class _MainTabPageState extends State<MainTabPage>
     ),
     AppTab.applicationDb => const ApplicationDbTab(),
     AppTab.help => const HelpTab(),
+    AppTab.privacy => const PrivacyTab(),
   };
 
   @override
@@ -325,31 +327,15 @@ class _MainTabPageState extends State<MainTabPage>
   // Space reserved on each side of a label so icons/labels do not touch.
   static const double _tabPaddingPerSide = 12;
 
-  // Sums the natural width of every tab (icon slot + label + padding) and
-  // compares it with the available bar width.
-  TextStyle _tabTextStyle(BuildContext context) {
-    final style = Theme.of(context).tabBarTheme.labelStyle;
-    return style ?? Theme.of(context).textTheme.titleSmall!;
-  }
+  // Minimum width each tab needs in the equal-share bar so icons and labels
+  // remain readable. When available horizontal space is at least this wide, tabs
+  // stretch to fill all available space. When space is limited, the bar scrolls.
+  static const double _minTabWidth = 100;
 
-  // Width the equal-share bar needs: every tab as wide as the widest label,
-  // since a fixed tab slot is as wide as its own content.
   double _requiredEqualWidth(BuildContext context) {
     final textScaler = MediaQuery.textScalerOf(context);
-    final textStyle = _tabTextStyle(context);
-    var widest = 0.0;
-    for (final tab in _tabs) {
-      final painter = TextPainter(
-        text: TextSpan(text: tab.label, style: textStyle),
-        textDirection: TextDirection.ltr,
-        textScaler: textScaler,
-        maxLines: 1,
-      )..layout();
-      if (painter.width > widest) widest = painter.width;
-      painter.dispose();
-    }
-    final slot = kMinInteractiveDimension + widest + (_tabPaddingPerSide * 2);
-    return slot * _tabs.length;
+    final minSlot = _minTabWidth * textScaler.scale(1.0);
+    return minSlot * _tabs.length;
   }
 
   @override
@@ -373,8 +359,8 @@ class _MainTabPageState extends State<MainTabPage>
             bottom: TabBar(
               controller: _controller,
               isScrollable: !fits,
-              // Keep the scrollable bar aligned with the full-width bar.
-              tabAlignment: fits ? null : TabAlignment.start,
+              // When space allows, use all available space; when limited, scroll from the start.
+              tabAlignment: fits ? TabAlignment.fill : TabAlignment.start,
               labelPadding: const EdgeInsets.symmetric(
                 horizontal: _tabPaddingPerSide,
               ),
