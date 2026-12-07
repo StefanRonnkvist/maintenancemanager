@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:maintenancemanager/app.dart';
@@ -72,4 +75,42 @@ void main() {
     expect(titleText.style?.color, isNotNull);
     expect(titleText.style!.color!.computeLuminance(), greaterThan(0.5));
   });
+
+  test('fetchProjects falls back to bundled asset when remote request fails', () async {
+    const csvContent = '''developer,app_name,package_name,build_date
+"Stefan Ronnkvist","Maintenance Manager",com.stefanronnkvist.maintenancemanager,12/07/2026
+''';
+    final mockBundle = _TestAssetBundle({
+      projectsCsvAssetPath: csvContent,
+    });
+
+    final mockClient = MockClient((request) async {
+      throw Exception('CORS or Network error');
+    });
+
+    final projects = await fetchProjects(
+      client: mockClient,
+      bundle: mockBundle,
+    );
+
+    expect(projects, isNotEmpty);
+    expect(projects.first.appName, equals('Maintenance Manager'));
+    expect(projects.first.packageName, equals('com.stefanronnkvist.maintenancemanager'));
+  });
+}
+
+class _TestAssetBundle extends CachingAssetBundle {
+  _TestAssetBundle(this._assets);
+
+  final Map<String, String> _assets;
+
+  @override
+  Future<ByteData> load(String key) async {
+    final content = _assets[key];
+    if (content != null) {
+      final bytes = Uint8List.fromList(utf8.encode(content));
+      return ByteData.sublistView(bytes);
+    }
+    throw Exception('Asset not found: $key');
+  }
 }

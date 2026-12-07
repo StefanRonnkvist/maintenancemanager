@@ -2,7 +2,7 @@ name: maintenancemanager
 # Private Flutter app for organizing maintenance inventory and contacts.
 description: "Maintenance records for equipment, spare parts, people, businesses, work orders, and messages."
 publish_to: 'none'
-version: 0.1.79+80
+version: 0.1.82+83
 
 environment:
   sdk: ^3.13.4
@@ -41,7 +41,8 @@ flutter:
   # Bundled component lists, airports, CSV samples, and the store icon.
   assets:
     - assets/
+    - assets/appdata.csv
 
 msix_config:
   # Keep in step with `version:` above; scripts/bump-version.ps1 updates both.
-  msix_version: 0.1.79.80
+  msix_version: 0.1.82.83
