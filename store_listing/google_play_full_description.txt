@@ -11,7 +11,7 @@ Create and update records in focused, dedicated tabs:
 - **Application DB** — create, edit, and delete local key/value records. Import and export CSV for Equipment, Spare Parts, People, Business, Work Order, or Messages, and generate example or blank templates. Imports require the selected table’s expected headers and append valid records; check for duplicates. Delete all records in a selected table or all Application DB records when needed.
 - **Information** — contact support with inquiries via Contact, and review published responses in Submissions.
 - **Help** — find practical guidance and reference for records, work orders, messages, CSV tools, saved data, settings, and navigation.
-- **Privacy** — inspect the complete privacy policy and warranty, explaining device-local data storage and our policy of zero analytics, tracking, or ads.
+- **Privacy** — inspect the complete privacy policy and warranty, synchronized from a hosted single source with offline fallback, explaining device-local data storage and zero tracking, analytics, or ads.
 
 Choose System, Dark, or Light appearance and rearrange tabs in Settings. The app opens on Application DB in Dark appearance. Your custom tab order is saved on the device; appearance resets to Dark when the app restarts. Tabs share the tab bar evenly and scroll horizontally when space is limited. Equipment, parts, people, businesses, work orders, message history, and Application DB records are stored locally. Keep CSV exports as backups because clearing app data or uninstalling may remove these records.
 

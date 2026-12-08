@@ -76,7 +76,7 @@ class HelpTab extends StatelessWidget {
           'options by business and location; contacts associated with Principle businesses are '
           'selected separately and appended to Cc. Enter your subject and body, then tap Send. '
           'The app saves the composition locally in Messages history and opens your system email '
-          'client via a mailto link; Maintenance Manager does not send emails directly or confirm '
+          'client via a mailto link; maintgenance manager does not send emails directly or confirm '
           'delivery. Tap a saved message in the table to delete it. Message history can be backed '
           'up or imported as CSV in Application DB.',
     ),
@@ -108,10 +108,13 @@ class HelpTab extends StatelessWidget {
       icon: Icons.privacy_tip_outlined,
       content:
           'The Privacy tab displays the official Stefan Ronnkvist privacy policy and warranty '
-          'governing Maintenance Manager. All user data, equipment lists, contacts, work orders, '
-          'and database entries are stored 100% locally on your device. The app incorporates no third-party '
-          'analytics, no behavioral tracking, and no advertising. The effective date displayed reflects the '
-          'installed build, and an integrated projects table lists associated covered software.',
+          'governing maintgenance manager. The text is fetched dynamically from the hosted single '
+          'source (http://stefanronnkvist.com/privacy text.txt) with a bundled offline fallback, '
+          'ensuring policy terms and warranty disclaimers stay current. All user data, equipment '
+          'lists, contacts, work orders, and database entries are stored 100% locally on your device. '
+          'The app incorporates no third-party analytics, no behavioral tracking, and no advertising. '
+          'The effective date displayed reflects the installed build, and an integrated projects table '
+          'lists associated covered software.',
     ),
     _HelpSection(
       title: 'Settings',
@@ -142,7 +145,7 @@ class HelpTab extends StatelessWidget {
       Text('Help', style: Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height: 8),
       Text(
-        'Guidance and reference for using Maintenance Manager.',
+        'Guidance and reference for using maintgenance manager.',
         style: Theme.of(context).textTheme.bodyLarge,
       ),
       const SizedBox(height: 16),

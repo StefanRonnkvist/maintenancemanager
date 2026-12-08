@@ -15,13 +15,13 @@ The application entry point in `lib/main.dart` initializes boot variables and la
 - **Message** — compose emails using contacts stored in People. Filter To and Cc recipient choices by business and location, and select Principle-business contacts separately (automatically appended to Cc). Tapping Send saves the composition to local message history and opens your system email client via a `mailto` link; Maintenance Manager never transmits emails directly or logs delivery. Tap saved history rows to delete.
 - **Application DB** — default startup tab. Manage arbitrary local key/value records, or choose Equipment, Spare Parts, People, Business, Work Order, or Messages for CSV import, export, and template generation (blank or example schema). Imports append valid records matching expected headers; verify rows before importing to prevent duplicates. Includes actions to clear table records or wipe application key/value entries.
 - **Help** — expandable, practical in-app guidance covering Getting started, Equipment, Spare Parts, Work Order, People and Business, Message, Application DB and CSV, Information, Privacy, Settings, and Saved data & backup.
-- **Privacy** — inspect the complete Stefan Ronnkvist privacy policy and warranty, explaining device-local data storage, zero tracking, zero third-party analytics, zero advertising, and dynamic build date and project listing.
+- **Privacy** — inspect the complete Stefan Ronnkvist privacy policy and warranty, dynamically synchronized from the hosted single source (`http://stefanronnkvist.com/privacy text.txt`) with local offline fallback, explaining device-local data storage, zero tracking, zero third-party analytics, zero advertising, and dynamic build date and project listing.
 
 Use **Settings → Tab order** to reorder tabs by dragging handles; your tab arrangement is saved in device preferences. Select System, Dark, or Light appearance in Settings; appearance resets to Dark upon restarting.
 
 ## Data and privacy
 
-Equipment, spare parts, people, businesses, work orders, message history, and Application DB records are stored 100% locally on the device via `shared_preferences` JSON storage. Clearing application data or uninstalling will erase these records; export CSV backups regularly via Application DB. Message dispatches a `mailto` link to an external email client; actual delivery is handled entirely by your system email provider. Work orders are printed by generating a local PDF directly in memory. Support inquiries submitted via Contact transmit user-entered name, email, question, app version, and basic platform/layout diagnostics to the configured support endpoint. Review the Contact form before submitting sensitive information. The complete policy is available directly inside the app in Privacy (`lib/widgets/privacy_kit.dart`), and shared app metadata constants are maintained in `lib/app/app_metadata.dart`.
+Equipment, spare parts, people, businesses, work orders, message history, and Application DB records are stored 100% locally on the device via `shared_preferences` JSON storage. Clearing application data or uninstalling will erase these records; export CSV backups regularly via Application DB. Message dispatches a `mailto` link to an external email client; actual delivery is handled entirely by your system email provider. Work orders are printed by generating a local PDF directly in memory. Support inquiries submitted via Contact transmit user-entered name, email, question, app version, and basic platform/layout diagnostics to the configured support endpoint. Review the Contact form before submitting sensitive information. The complete policy is available directly inside the app in Privacy (`lib/widgets/privacy_kit.dart`), dynamically synchronized from the hosted single source (`http://stefanronnkvist.com/privacy text.txt`) with local offline fallback, and shared app metadata constants are maintained in `lib/app/app_metadata.dart`.
 
 ## Source layout
 
@@ -56,7 +56,7 @@ Equipment, spare parts, people, businesses, work orders, message history, and Ap
   - `business_form.dart` & `business_table.dart` — form and table widgets for People and Business.
   - `spare_parts_form.dart` & `spare_parts_table.dart` — form and table widgets for Spare Parts.
   - `work_order_table.dart` — table widget for active and completed work orders.
-  - `privacy_kit.dart` — complete self-contained privacy module, reporting, and `PrivacyTab` screen.
+  - `privacy_kit.dart` — self-contained privacy module, single-source policy fetcher, boot reporting, and dynamic `PrivacyTab` screen.
 - `assets/` — bundled component lists, airports, CSV samples, and the store icon.
 - `scripts/` — PowerShell automation scripts:
   - `audit-docs.ps1` — validates documentation consistency across code, store listings, and README.
@@ -80,7 +80,7 @@ Store listing copy is maintained in `store_listing/`:
 
 ## Version and platforms
 
-The app version is `0.1.82+83` (from `pubspec.yaml`); `scripts/bump-version.ps1` keeps the `msix_version` and Android version fields in step. Configured release tasks build Android (APK and app bundle), Web, and Windows; the Windows workflow also produces an MSIX package.
+The app version is `0.1.83+84` (from `pubspec.yaml`); `scripts/bump-version.ps1` keeps the `msix_version` and Android version fields in step. Configured release tasks build Android (APK and app bundle), Web, and Windows; the Windows workflow also produces an MSIX package.
 
 ## Development
 

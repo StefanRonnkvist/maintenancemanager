@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,6 +97,88 @@ void main() {
     expect(projects, isNotEmpty);
     expect(projects.first.appName, equals('Maintenance Manager'));
     expect(projects.first.packageName, equals('com.stefanronnkvist.maintenancemanager'));
+  });
+
+  test('fetchPrivacyDocument parses remote single-source privacy text', () async {
+    const remoteText = '''<title>Custom Privacy Policy</title>
+<title>Projects</title><description>Custom projects explanation</description>
+<title>Data Collection</title><description>We collect no data whatsoever.</description>
+<title>Warranty</title><description>Provided strictly as is.</description>
+''';
+
+    final mockClient = MockClient((request) async {
+      expect(request.url.toString(), equals(privacyTextUrl));
+      return http.Response(remoteText, 200);
+    });
+
+    final doc = await fetchPrivacyDocument(client: mockClient);
+    expect(doc.heading, equals('Custom Privacy Policy'));
+    expect(doc.projectsTitle, equals('Projects'));
+    expect(doc.projectsDescription, equals('Custom projects explanation'));
+    expect(doc.sections.length, equals(2));
+    expect(doc.sections[0].title, equals('Data Collection'));
+    expect(doc.sections[0].description, equals('We collect no data whatsoever.'));
+    expect(doc.sections[1].title, equals('Warranty'));
+    expect(doc.sections[1].description, equals('Provided strictly as is.'));
+  });
+
+  test('fetchPrivacyDocument falls back to bundled asset when remote fails', () async {
+    const bundledText = '''<title>Fallback Privacy Policy</title>
+<title>Offline Section</title><description>Offline description from bundled copy.</description>
+''';
+
+    final mockBundle = _TestAssetBundle({
+      privacyTextAssetPath: bundledText,
+    });
+
+    final mockClient = MockClient((request) async {
+      throw Exception('Network unreachable');
+    });
+
+    final doc = await fetchPrivacyDocument(
+      client: mockClient,
+      bundle: mockBundle,
+    );
+
+    expect(doc.heading, equals('Fallback Privacy Policy'));
+    expect(doc.sections.length, equals(1));
+    expect(doc.sections[0].title, equals('Offline Section'));
+    expect(doc.sections[0].description, equals('Offline description from bundled copy.'));
+  });
+
+  testWidgets('PrivacyTab renders updated text from single-source client', (
+    tester,
+  ) async {
+    const remoteText = '''<title>Single Source Policy Title</title>
+<title>Projects</title><description>Single source projects description</description>
+<title>Remote Rule</title><description>Single source rule details.</description>
+''';
+
+    final mockClient = MockClient((request) async {
+      if (request.url.toString() == privacyTextUrl) {
+        return http.Response(remoteText, 200);
+      }
+      return http.Response('', 404);
+    });
+
+    final mockBundle = _TestAssetBundle({
+      projectsCsvAssetPath: 'developer,app_name,package_name,build_date\n',
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PrivacyTab(client: mockClient, bundle: mockBundle),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.text('Single Source Policy Title'), findsOneWidget);
+    expect(find.text('Single source projects description'), findsOneWidget);
+    expect(find.text('Remote Rule'), findsOneWidget);
+    expect(find.text('Single source rule details.'), findsOneWidget);
   });
 }
 
