@@ -57,7 +57,7 @@ const defaultAppDisplayName = 'Maintenance Manager';
 const defaultAppPackageName = 'com.stefanronnkvist.maintenancemanager';
 
 /// Default version number for this app.
-const defaultVersionNumber = '0.1.80+81';
+const defaultVersionNumber = '0.1.82+83';
 
 /// Checks whether [name] is a full reverse-DNS package name (e.g.
 /// `com.stefanronnkvist.maintenancemanager`). A short name without dots (such

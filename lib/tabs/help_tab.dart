@@ -4,52 +4,134 @@ import 'package:material_ui/material_ui.dart';
 class HelpTab extends StatelessWidget {
   const HelpTab({super.key});
 
-  // Keep guidance aligned with the current tab features and data flow.
+  // Keep guidance aligned with current tab features, navigation, and data flow.
   static const _sections = <_HelpSection>[
     _HelpSection(
       title: 'Getting started',
       icon: Icons.start_outlined,
-      content: 'Use the tabs along the top to move between Equipment, Spare Parts, Work Order, People, Business, Information, Message, Application DB, and Help. The tab bar shares the width evenly between tabs; when the window is too narrow for every label, the bar scrolls sideways and tabs can be dragged with a mouse wheel, trackpad, or touch. Management forms start collapsed; tap a form heading to expand it, and tap it again to fold it away. Tap a saved row to open it for editing where supported. Open Settings in the upper-right corner to choose System, Dark, or Light appearance, or drag items in Tab order to customize navigation. Tab order is saved on this device; appearance is not saved and resets to Dark when the app restarts. The app opens on Application DB each time it starts.',
+      content:
+          'Use the tabs along the top to navigate between Equipment, Spare Parts, '
+          'Work Order, People, Business, Information, Message, Application DB, Help, '
+          'and Privacy. The top tab bar distributes space evenly across tabs; when the '
+          'window or screen is too narrow for every label, the bar smoothly scrolls sideways. '
+          'Management forms start collapsed for a clean overview; tap any form header to expand '
+          'or fold it away. Tap a row in any saved table to inspect or edit details. '
+          'Open Settings in the top-right corner to switch between System, Dark, or Light '
+          'appearance, or customize your navigation with Tab order. Your preferred tab order is '
+          'saved on the device; appearance resets to Dark upon restart. The app always starts '
+          'on Application DB.',
     ),
     _HelpSection(
       title: 'Equipment',
       icon: Icons.precision_manufacturing_outlined,
-      content: 'Expand Add equipment, choose or enter an equipment category and name, then select a saved business and one of its locations. Add the local name and number, manufacturer, model, serial number, maintenance manual, and publisher as needed. Equipment categories and names can be selected from bundled options or entered directly. Expand any of the four optional subsections for additional equipment details. Tap Add Equipment to save; tap its row in the sortable list to edit it.',
+      content:
+          'Expand Add equipment to create records. Choose an equipment category and name '
+          'from bundled lists or enter custom values. Associate each record with a saved business '
+          'and one of its locations, and record the local name and number, manufacturer, model, '
+          'serial number, maintenance manual, and publisher. Expand any of the four optional '
+          'subsections for detailed equipment notes. Tap Add Equipment to save to local storage. '
+          'Tap any row in the sortable equipment table to load and edit its fields.',
     ),
     _HelpSection(
       title: 'Spare Parts',
       icon: Icons.build_outlined,
-      content: 'Expand Add spare parts and enter OEM and vendor part numbers and descriptions, one or more serial numbers (separated by commas or new lines), stock quantity, and storage location. Choose a vendor marked Vendor and one of its saved locations. Tap a saved part to edit it; matching people at that vendor location are shown while editing. Selecting a contact opens Message with that person, a subject, and the part details prefilled.',
+      content:
+          'Expand Add spare parts to enter OEM and vendor part numbers and descriptions, '
+          'serial numbers (comma or newline separated), stock quantity, and physical storage '
+          'location. Link parts to businesses marked as Vendor and select a specific vendor location. '
+          'Tap any saved part to edit it; matching people at that vendor location are displayed '
+          'automatically while editing. Tapping a matching contact opens the Message tab with that '
+          'person, subject, and part details prefilled.',
     ),
     _HelpSection(
       title: 'Work Order',
       icon: Icons.assignment_outlined,
-      content: 'Expand Work order details, then choose a saved business and one of its locations to display its address, direct phone, and nearest airport. Select equipment associated with that business and location, review people at the selected location and people associated with Principle businesses, choose a component category and component, and add notes. Save Work Order creates a numbered local record. Open a row in Saved Work Orders or Completed Work Orders to edit and print it, or mark it complete/reopen it. Printing renders the work order to a PDF on this device and opens the system print dialog, including Save as PDF, so no document is uploaded. Work orders can also be imported or exported in Application DB → Work Order.',
+      content:
+          'Expand Work order details and select a saved business and location to automatically '
+          'display its address, direct phone, and nearest airport. Select equipment associated with '
+          'that business and location, review on-site contacts and Principle-business people, choose '
+          'a component category and component, and enter service notes. Save Work Order creates a '
+          'numbered local record. Open a row in Saved Work Orders or Completed Work Orders to edit, '
+          'mark complete, or reopen it. Tap Print to render a clean, numbered PDF on your device and '
+          'open the system print dialog (including Save as PDF) without transmitting data externally. '
+          'Work orders can also be exported or imported in Application DB.',
     ),
     _HelpSection(
       title: 'People and Business',
       icon: Icons.people_outline,
-      content: 'People records include name, title, address, direct phone and extension, cell phone, email, nearest airport, business and work location, and a Remote Work option. Business records are classified as Customer, Vendor, or Principle and include a name, address, direct phone, nearest airport, and up to four locations, each with an address, direct phone, and nearest airport. Airports can be added to the saved choices. Saved people and businesses are used by the equipment, spare-part, work-order, and message features.',
+      content:
+          'People records track contact details: name, title, address, direct phone and extension, '
+          'cell phone, email address, nearest airport, business and work location, and a Remote Work '
+          'checkbox. Business records are categorized as Customer, Vendor, or Principle, each with '
+          'a company address, phone, nearest airport, and up to four distinct branch locations with '
+          'their own contact information. You can add new airports to the selectable list at any time. '
+          'Saved people and businesses automatically populate options in Equipment, Spare Parts, '
+          'Work Order, and Message.',
     ),
     _HelpSection(
       title: 'Message',
       icon: Icons.message_outlined,
-      content: 'Choose a business and optional location to find people who have email addresses. Select To and Cc contacts; Principle contacts are chosen separately from people associated with Principle businesses and are added to Cc. Add a subject and message, then tap Send. The app saves the composition in its local Messages history and opens an external email app with a mailto link; the app itself does not send or confirm delivery. Tap a message history row to delete it. Message history can be imported or exported as CSV in Application DB → Messages. Opening Message from a matching vendor contact on an edited spare-part record can prefill the recipient, subject, and part details.',
-    ),
-    _HelpSection(
-      title: 'Saved data',
-      icon: Icons.save_outlined,
-      content: 'Equipment, spare parts, people, businesses, work orders, message history, and Application DB records are stored locally on this device. Tab order is also saved locally. The appearance choice applies only while the app is running. Clearing app data or uninstalling may remove local records; keep CSV exports as backups.',
+      content:
+          'Compose emails quickly using contacts stored in People. Filter To and Cc recipient '
+          'options by business and location; contacts associated with Principle businesses are '
+          'selected separately and appended to Cc. Enter your subject and body, then tap Send. '
+          'The app saves the composition locally in Messages history and opens your system email '
+          'client via a mailto link; Maintenance Manager does not send emails directly or confirm '
+          'delivery. Tap a saved message in the table to delete it. Message history can be backed '
+          'up or imported as CSV in Application DB.',
     ),
     _HelpSection(
       title: 'Application DB and CSV',
       icon: Icons.table_view_outlined,
-      content: 'Application DB opens first when the app starts. Its Local application records list lets you create, edit, and delete key/value records. Use the Table selector to choose Equipment, Spare Parts, People, Business, Work Order, or Messages for CSV import and export. Imports require the selected table’s expected headers and append valid rows, so check for duplicates before importing. Use an example or blank template to see the expected columns. On Web, CSV output opens the platform share flow; on other platforms, choose a save location. Delete all in the selected table or all application key/value records only after checking the destructive action; deletions cannot be undone.',
+      content:
+          'Application DB opens first on startup. The Local application records table allows you '
+          'to create, edit, and delete arbitrary key/value entries. Use the Table selector to choose '
+          'Equipment, Spare Parts, People, Business, Work Order, or Messages for CSV import and export. '
+          'Generate Blank Template or Example Template to inspect expected column schemas. When '
+          'importing CSV files, records must match expected headers and are appended to existing rows; '
+          'review your CSV beforehand to avoid duplicates. On Web, CSV export triggers the browser share '
+          'dialog; on desktop and mobile, it opens the system file picker. Use Delete all with care, as '
+          'deletions cannot be undone.',
     ),
     _HelpSection(
-      title: 'Settings and Information',
+      title: 'Information',
+      icon: Icons.contact_support_outlined,
+      content:
+          'The Information tab provides two subtabs: Contact and Submissions. Contact allows you '
+          'to send questions directly to support; submissions include your name, return email, question, '
+          'app/package version, and device/platform diagnostics. Submissions downloads public response '
+          'records matching this app package from the support server so you can review published updates. '
+          'Avoid including sensitive or private credentials in contact inquiries.',
+    ),
+    _HelpSection(
+      title: 'Privacy',
+      icon: Icons.privacy_tip_outlined,
+      content:
+          'The Privacy tab displays the official Stefan Ronnkvist privacy policy and warranty '
+          'governing Maintenance Manager. All user data, equipment lists, contacts, work orders, '
+          'and database entries are stored 100% locally on your device. The app incorporates no third-party '
+          'analytics, no behavioral tracking, and no advertising. The effective date displayed reflects the '
+          'installed build, and an integrated projects table lists associated covered software.',
+    ),
+    _HelpSection(
+      title: 'Settings',
       icon: Icons.settings_outlined,
-      content: 'Open Settings in the upper-right corner to choose System, Dark, or Light appearance, or drag items in Tab order to rearrange navigation. Tab order is saved on this device, while appearance resets to Dark when the app restarts. Information contains Contact, Submissions, and Privacy. Contact sends your name, return email, question, app/package version and build details, and platform and screen-layout diagnostics to the configured support service. Submissions fetches responses for this app from the support service when available. Review the Contact form and avoid including sensitive information. Privacy explains what the app stores, how records and support messages are handled, and that no analytics or advertising data is collected; the effective date shown there matches the installed build.'
+      content:
+          'Open the Settings bottom sheet using the gear icon in the top-right app bar. Choose between '
+          'System, Dark, or Light appearance to match your working environment; the app starts in Dark '
+          'appearance by default. In Tab order, drag and drop tabs to rearrange navigation to match your '
+          'workflow. Your custom tab ordering is saved in local device preferences and persists across '
+          'restarts.',
+    ),
+    _HelpSection(
+      title: 'Saved data and backup',
+      icon: Icons.save_outlined,
+      content:
+          'All records created in Equipment, Spare Parts, People, Business, Work Order, Messages, '
+          'and Application DB are stored locally in device preferences. Tab ordering is also preserved '
+          'locally. Clearing app data or uninstalling the application may erase these local records. '
+          'It is strongly recommended to periodically export your tables to CSV in Application DB to '
+          'maintain independent offline backups.',
     ),
   ];
 
@@ -60,7 +142,7 @@ class HelpTab extends StatelessWidget {
       Text('Help', style: Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height: 8),
       Text(
-        'Guidance for using Maintenance Manager.',
+        'Guidance and reference for using Maintenance Manager.',
         style: Theme.of(context).textTheme.bodyLarge,
       ),
       const SizedBox(height: 16),

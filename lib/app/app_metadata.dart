@@ -3,7 +3,7 @@ const String appName = 'Maintenance Manager';
 const String appPackageName = 'com.stefanronnkvist.maintenancemanager';
 const String appCompanyName = 'Stefan Ronnkvist';
 const String appWebsite = 'https://stefanronnkvist.com';
-const String appVersion = '0.1.73+74';
+const String appVersion = '0.1.82+83';
 
 /// Returns the date the running binary was produced, formatted as
 /// `Month D, YYYY`. The build tooling stamps `BUILD_TIMESTAMP` when available;
