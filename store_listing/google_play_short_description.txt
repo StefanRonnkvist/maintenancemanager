@@ -1,1 +1,1 @@
-Organize equipment, spare parts, contacts, work orders, and email locally.
+Manage maintenance records, contacts, CSV backups, and support requests.

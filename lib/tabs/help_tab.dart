@@ -11,8 +11,8 @@ class HelpTab extends StatelessWidget {
       icon: Icons.start_outlined,
       content:
           'Use the tabs along the top to navigate between Equipment, Spare Parts, '
-          'Work Order, People, Business, Information, Message, Application DB, Help, '
-          'and Privacy. The top tab bar distributes space evenly across tabs; when the '
+          'Work Order, People, Business, Information, Message, Application DB, and Help. '
+          'The top tab bar distributes space evenly across tabs; when the '
           'window or screen is too narrow for every label, the bar smoothly scrolls sideways. '
           'Management forms start collapsed for a clean overview; tap any form header to expand '
           'or fold it away. Tap a row in any saved table to inspect or edit details. '
@@ -90,31 +90,19 @@ class HelpTab extends StatelessWidget {
           'Generate Blank Template or Example Template to inspect expected column schemas. When '
           'importing CSV files, records must match expected headers and are appended to existing rows; '
           'review your CSV beforehand to avoid duplicates. On Web, CSV export triggers the browser share '
-          'dialog; on desktop and mobile, it opens the system file picker. Use Delete all with care, as '
-          'deletions cannot be undone.',
+          'dialog; on desktop and mobile, it opens the system file picker. A separate code-callable service '
+          'can upload only this app’s developer/name/package/build-date metadata as CSV; it does not upload '
+          'your locally stored records. Use Delete all with care, as deletions cannot be undone.',
     ),
     _HelpSection(
       title: 'Information',
       icon: Icons.contact_support_outlined,
       content:
-          'The Information tab provides two subtabs: Contact and Submissions. Contact allows you '
-          'to send questions directly to support; submissions include your name, return email, question, '
-          'app/package version, and device/platform diagnostics. Submissions downloads public response '
-          'records matching this app package from the support server so you can review published updates. '
-          'Avoid including sensitive or private credentials in contact inquiries.',
-    ),
-    _HelpSection(
-      title: 'Privacy',
-      icon: Icons.privacy_tip_outlined,
-      content:
-          'The Privacy tab displays the official Stefan Ronnkvist privacy policy and warranty '
-          'governing maintgenance manager. The text is fetched dynamically from the hosted single '
-          'source (http://stefanronnkvist.com/privacy text.txt) with a bundled offline fallback, '
-          'ensuring policy terms and warranty disclaimers stay current. All user data, equipment '
-          'lists, contacts, work orders, and database entries are stored 100% locally on your device. '
-          'The app incorporates no third-party analytics, no behavioral tracking, and no advertising. '
-          'The effective date displayed reflects the installed build, and an integrated projects table '
-          'lists associated covered software.',
+          'The Information tab provides two subtabs: Contact and Submissions. Contact sends your '
+          'name, email, question, app/package version, and basic device/platform diagnostics to support. '
+          'Submissions downloads the published response CSV from the support server and shows entries '
+          'for this app package. These features require an internet connection. Do not include passwords '
+          'or other sensitive credentials in a support message.',
     ),
     _HelpSection(
       title: 'Settings',

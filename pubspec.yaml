@@ -1,8 +1,8 @@
 name: maintenancemanager
-# Private Flutter app for organizing maintenance inventory and contacts.
-description: "Maintenance records for equipment, spare parts, people, businesses, work orders, and messages."
+# Multiplatform Flutter app for managing maintenance records locally.
+description: "Manage maintenance equipment, spare parts, contacts, businesses, work orders, and local records."
 publish_to: 'none'
-version: 0.1.84+85
+version: 0.1.86+87
 
 environment:
   sdk: ^3.13.4
@@ -12,7 +12,7 @@ dependencies:
     sdk: flutter
   # Select CSV files and choose paths for database exports/templates.
   file_picker: ^10.3.3
-  # Submit support questions and retrieve the submissions CSV.
+  # Fetch submissions and upload app metadata; submit support questions.
   http: ^1.5.0
   # Build/install a Windows MSIX package.
   msix: ^3.18.0
@@ -44,4 +44,4 @@ flutter:
 
 msix_config:
   # Keep in step with `version:` above; scripts/bump-version.ps1 updates both.
-  msix_version: 0.1.84.85
+  msix_version: 0.1.86.87

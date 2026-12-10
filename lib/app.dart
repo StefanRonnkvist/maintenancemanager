@@ -14,7 +14,6 @@ import 'tabs/application_db_tab.dart';
 import 'tabs/message_tab.dart';
 import 'tabs/work_order_tab.dart';
 import 'widgets/app_tab_item.dart';
-import 'widgets/privacy_kit.dart';
 
 /// Appearance choices exposed in the Settings bottom sheet.
 enum AppThemeMode { system, dark, light }
@@ -302,7 +301,6 @@ class _MainTabPageState extends State<MainTabPage>
     ),
     AppTab.applicationDb => const ApplicationDbTab(),
     AppTab.help => const HelpTab(),
-    AppTab.privacy => const PrivacyTab(),
   };
 
   @override
