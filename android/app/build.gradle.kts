@@ -38,16 +38,20 @@ android {
 
     signingConfigs {
         create("release") {
-            if (releaseSigningFile.exists()) {
-                keyAlias = releaseSigningProperties.getProperty("keyAlias")
-                keyPassword = releaseSigningProperties.getProperty("keyPassword")
-                val configuredStoreFile = releaseSigningProperties.getProperty("storeFile")
-                storeFile = if (configuredStoreFile.contains(":")) {
-                    file(configuredStoreFile.replace("\\", "/"))
-                } else {
-                    rootProject.file(configuredStoreFile)
-                }
-                storePassword = releaseSigningProperties.getProperty("storePassword")
+            if (!releaseSigningFile.exists()) {
+                throw GradleException("Release signing config not found: ${releaseSigningFile.path}")
+            }
+            keyAlias = releaseSigningProperties.getProperty("keyAlias")
+            keyPassword = releaseSigningProperties.getProperty("keyPassword")
+            val configuredStoreFile = releaseSigningProperties.getProperty("storeFile")
+            storeFile = if (configuredStoreFile.contains(":")) {
+                file(configuredStoreFile.replace("\\", "/"))
+            } else {
+                rootProject.file(configuredStoreFile)
+            }
+            storePassword = releaseSigningProperties.getProperty("storePassword")
+            if (storeFile == null || !storeFile!!.exists()) {
+                throw GradleException("Keystore not found: ${storeFile?.path}")
             }
         }
     }
