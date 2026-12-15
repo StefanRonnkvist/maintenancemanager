@@ -3,7 +3,23 @@ const String appName = 'Maintenance Manager';
 const String appPackageName = 'com.stefanronnkvist.maintenancemanager';
 const String appCompanyName = 'Stefan Ronnkvist';
 const String appWebsite = 'https://stefanronnkvist.com';
-const String appVersion = '0.1.88+89';
+const String appVersion = '0.1.90+91';
+
+/// Build date as `YYYY-MM-DD` for app-data reporting and diagnostics.
+///
+/// Overridable at build time with `--dart-define=BUILD_TIMESTAMP=2026-12-01`
+/// or `--dart-define=BUILD_DATE=2026-12-01`; otherwise the current date is used.
+String resolveIsoBuildDate() {
+  const stamp = String.fromEnvironment(
+    'BUILD_TIMESTAMP',
+    defaultValue: String.fromEnvironment('BUILD_DATE'),
+  );
+  final parsed = stamp.isEmpty ? null : DateTime.tryParse(stamp);
+  final date = parsed ?? DateTime.now();
+  final month = date.month.toString().padLeft(2, '0');
+  final day = date.day.toString().padLeft(2, '0');
+  return '${date.year}-$month-$day';
+}
 
 /// Returns the date the running binary was produced, formatted as
 /// `Month D, YYYY`. The build tooling stamps `BUILD_TIMESTAMP` when available;

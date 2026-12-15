@@ -2,7 +2,7 @@ name: maintenancemanager
 # Multiplatform Flutter app for managing maintenance records locally.
 description: "Organize maintenance equipment, spare parts, contacts, businesses, work orders, and local records with CSV backup tools."
 publish_to: 'none'
-version: 0.1.88+89
+version: 0.1.90+91
 
 environment:
   sdk: ^3.13.4
@@ -44,4 +44,4 @@ flutter:
 
 msix_config:
   # Keep in step with `version:` above; scripts/bump-version.ps1 updates both.
-  msix_version: 0.1.88.89
+  msix_version: 0.1.90.91

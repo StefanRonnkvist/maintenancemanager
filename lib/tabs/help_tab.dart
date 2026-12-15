@@ -92,9 +92,10 @@ class HelpTab extends StatelessWidget {
           'expected column schema for the selected table. When importing CSV files, the headers must '
           'match the selected table template, and valid rows are added above existing records; review '
           'your CSV beforehand to avoid duplicates. On Web, CSV export opens the browser share dialog; '
-          'on desktop and mobile, it opens the system save dialog. A separate code-callable service can '
-          'upload only this app’s developer/name/package/build-date metadata as CSV; it does not upload '
-          'your locally stored records. Use the delete-all buttons with care, as deletions cannot be undone.',
+          'on desktop and mobile, it opens the system save dialog. On startup the app also reports '
+          'its app identity/build metadata (developer name, app name, package name and build date) to the '
+          'developer website; it never sends your locally stored records. Use the delete-all buttons '
+          'with care, as deletions cannot be undone.',
     ),
     _HelpSection(
       title: 'Information',

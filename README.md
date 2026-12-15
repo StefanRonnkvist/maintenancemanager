@@ -13,14 +13,14 @@ The application entry point in `lib/main.dart` launches `lib/app.dart`, which ho
 - **Business** — register Customer, Vendor, or Principle entities with corporate address, direct phone, nearest airport, and up to four branch locations, each with its own address, direct phone, and nearest airport. Add custom airports to the selectable list at any time.
 - **Information** — Contact submits a support question with app/device diagnostics; Submissions downloads the published responses CSV and filters it to this package. Both need internet access.
 - **Message** — compose emails using contacts stored in People. Filter To and Cc recipient choices by business and location, and select Principle-business contacts separately (automatically appended to Cc). Tapping Send saves the composition to local message history and opens your system email client via a `mailto` link; Maintenance Manager never transmits emails directly or logs delivery. Tap saved history rows to delete.
-- **Application DB** — default startup tab. Manage local key/value records or import/export CSV for Equipment, Spare Parts, People, Business, Work Order, and Messages. Generate blank/example templates. Imports append records that match the selected table’s headers; check for duplicates. App metadata upload is available as a service function and requires the server endpoint to accept CSV POST requests.
+- **Application DB** — default startup tab. Manage local key/value records or import/export CSV for Equipment, Spare Parts, People, Business, Work Order, and Messages. Generate blank/example templates. Imports append records that match the selected table’s headers; check for duplicates. At startup the app also reports its developer name, app name, package name, and build date to the developer website (best-effort, never blocking startup).
 - **Help** — expandable, practical in-app guidance covering Getting started, Equipment, Spare Parts, Work Order, People and Business, Message, Application DB and CSV, Information, Settings, and Saved data and backup.
 
 Use **Settings → Tab order** to reorder tabs by dragging handles; your tab arrangement is saved in device preferences. Select System, Dark, or Light appearance in Settings; appearance resets to Dark upon restarting.
 
 ## Data and privacy
 
-Equipment, spare parts, people, businesses, work orders, message history, and Application DB records are stored 100% locally on the device via `shared_preferences` JSON storage. Clearing application data or uninstalling will erase these records; export CSV backups regularly via Application DB. Message dispatches a `mailto` link to an external email client; actual delivery is handled entirely by your system email provider. Work orders are printed by generating a local PDF directly in memory. Support inquiries submitted via Contact transmit user-entered name, email, question, app version, and basic platform/layout diagnostics to the configured support endpoint. Review the Contact form before submitting sensitive information.
+Equipment, spare parts, people, businesses, work orders, message history, and Application DB records are stored 100% locally on the device via `shared_preferences` JSON storage. Clearing application data or uninstalling will erase these records; export CSV backups regularly via Application DB. Message dispatches a `mailto` link to an external email client; actual delivery is handled entirely by your system email provider. Work orders are printed by generating a local PDF directly in memory. At startup the app POSTs its developer name, app name, package name, and build date to `https://stefanronnkvist.com/appdata.php`; the CSV published at `https://stefanronnkvist.com/appdata.csv` is public. No device ids, user content, or local records are sent. Support inquiries submitted via Contact transmit user-entered name, email, question, app version, and basic platform/layout diagnostics to the configured support endpoint. Review the Contact form before submitting sensitive information.
 
 ## Source layout
 
@@ -32,7 +32,7 @@ Equipment, spare parts, people, businesses, work orders, message history, and Ap
   - `business_entry.dart` — shared entity model for businesses, locations, and personnel contacts.
   - `equipment_record.dart` — equipment specifications and optional subsection records.
   - `spare_part_record.dart` — spare-part inventory, OEM/vendor specifications, and stock data.
-- `lib/services/` — persistent local-record storage, RFC 4180 CSV parsing/templates, and the current-app metadata CSV uploader.
+- `lib/services/` — persistent local-record storage, RFC 4180 CSV parsing/templates, and the startup app-data reporter.
 - `lib/tabs/` — primary top-level screen views:
   - `equipment_tab.dart` — equipment management with collapsible creation form and sortable data table.
   - `spare_parts_tab.dart` — spare-part inventory with vendor linking and message prefilling.
@@ -52,7 +52,7 @@ Equipment, spare parts, people, businesses, work orders, message history, and Ap
   - `cleanup-ephemerals.ps1` & `cleanup-android-outputs.ps1` — build artifact cleanup.
   - `git-commit-push.ps1` — streamlined git workflow helper.
 - `test/` — automated unit and widget tests:
-  - `app_data_uploader_test.dart` — app-data CSV upload request, escaping, and error handling tests.
+  - `app_data_reporter_test.dart` — startup app-data report fields and failure handling tests.
   - `csv_utils_test.dart` — unit tests for RFC 4180 CSV parsing, quote escaping, and line breaks.
 - `store_listing/` — Google Play store metadata:
   - `google_play_short_description.txt` (80-character limit).
@@ -67,7 +67,7 @@ Store listing copy is maintained in `store_listing/`:
 
 ## Version and platforms
 
-The app version is `0.1.87+88` (from `pubspec.yaml`); `scripts/bump-version.ps1` keeps `msix_version`, the Android version fields, and `lib/app/app_metadata.dart` in step. Configured release tasks build Android (APK and app bundle), Web, and Windows; the Windows workflow also produces an MSIX package. Android release builds are signed with the release keystore referenced by `android/key.properties` (kept out of source control).
+The app version is `0.1.89+90` (from `pubspec.yaml`); `scripts/bump-version.ps1` keeps `msix_version`, the Android version fields, and `lib/app/app_metadata.dart` in step. Configured release tasks build Android (APK and app bundle), Web, and Windows; the Windows workflow also produces an MSIX package. Android release builds are signed with the release keystore referenced by `android/key.properties` (kept out of source control).
 
 ## Development
 
