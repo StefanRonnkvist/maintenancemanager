@@ -1,11 +1,11 @@
 {
-    "name": "maintenancemanager",
-    "short_name": "maintenancemanager",
+    "name": "Maintenance Manager",
+    "short_name": "Maintenance Manager",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Manage maintenance equipment, spare parts, contacts, businesses, work orders, and local records.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
       "icons": [

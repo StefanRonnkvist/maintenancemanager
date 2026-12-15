@@ -88,6 +88,16 @@ $androidVersionName = "$major.$minor.$newPatch"
 $androidVersionCode = $build
 $msixVersion = "$major.$minor.$newPatch.$build"
 
+# Keep the app metadata copy of the version in step with pubspec.yaml.
+$appMetadataPath = Join-Path $root 'lib/app/app_metadata.dart'
+if (Test-Path $appMetadataPath) {
+    $metadataText = Get-Content -Path $appMetadataPath -Raw
+    $updatedMetadata = $metadataText -replace "const String appVersion = '[^']*';", "const String appVersion = '$androidVersionName+$androidVersionCode';"
+    if ($updatedMetadata -ne $metadataText) {
+        [System.IO.File]::WriteAllText($appMetadataPath, $updatedMetadata, (New-Object System.Text.UTF8Encoding($false)))
+    }
+}
+
 Write-Host "Flutter version: $androidVersionName+$androidVersionCode"
 Write-Host "Android versionName: $androidVersionName"
 Write-Host "Android versionCode: $androidVersionCode"
@@ -98,7 +108,7 @@ if (-not $NoGit) {
     if ($LASTEXITCODE -eq 0 -and $gitRoot) {
         $gitStatus = git -C $root status --short
         if ($gitStatus) {
-            git -C $root add pubspec.yaml android/local.properties
+            git -C $root add pubspec.yaml android/local.properties lib/app/app_metadata.dart
             if ($LASTEXITCODE -eq 0) {
                 git -C $root commit -m "Bump app version to $major.$minor.$newPatch+$build" --no-verify
             }

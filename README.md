@@ -6,15 +6,15 @@ Maintenance Manager is a multiplatform Flutter application for organizing equipm
 
 The application entry point in `lib/main.dart` launches `lib/app.dart`, which hosts the adaptive primary tab bar, theme management, and shares People and Business collections across dependent tabs.
 
-- **Equipment** — select or enter an equipment category and name, link the record to a saved business and branch location, and track local name/number, manufacturer, model, serial number, maintenance manual, publisher, and up to four optional subsections. Category and equipment names can be selected from bundled standard lists or entered manually. Forms start collapsed; tap to expand, and tap any row in the sortable table to edit.
-- **Spare Parts** — record OEM and vendor part numbers and descriptions, serial numbers, stock levels, storage location, vendor, and vendor branch location. Link parts directly to businesses marked Vendor; selecting a saved row displays matching on-site personnel, and tapping a contact opens Message with recipient, subject, and part details prefilled.
-- **Work Order** — select a saved business and location to view address, direct phone, and nearest airport. Select equipment at that location, review on-site personnel and Principle-business contacts, select a component category and component, and add service notes. Save numbered work orders locally; inspect Saved Work Orders or Completed Work Orders to edit, print, mark complete, or reopen. Printing renders the document to a clean PDF directly on the device and opens the system print dialog (with Save as PDF support) without transmitting data externally.
+- **Equipment** — select or enter an equipment category and equipment name, link the record to a saved business and branch location, and track local name/number, manufacturer, model, serial number, maintenance manual, publisher, and up to four optional subsections. Category and equipment names can be selected from bundled standard lists or entered manually. Forms start collapsed; tap to expand, and tap any row in the sortable table to edit.
+- **Spare Parts** — record OEM and vendor part numbers and descriptions, serial numbers (comma or newline separated), stock levels, storage location, vendor, and vendor branch location. Link parts directly to businesses marked Vendor; selecting a saved row displays matching on-site personnel, and tapping a contact opens Message with recipient, subject, and part details prefilled.
+- **Work Order** — select a saved business and location to view its address, direct phone, and nearest airport. Select equipment at that location, review on-site personnel and Principle-business contacts, select a component category and component, and add service notes. Save numbered work orders locally; open a row in Saved Work Orders or Completed Work Orders to edit, print, mark complete, or reopen. Printing renders the document to a clean PDF directly on the device and opens the system print dialog (with Save as PDF support) without transmitting data externally.
 - **People** — store name, title, address, direct phone, extension, mobile phone, email, nearest airport, and linked business and work location. Mark individuals as Remote Work when appropriate.
 - **Business** — register Customer, Vendor, or Principle entities with corporate address, direct phone, nearest airport, and up to four branch locations, each with its own address, direct phone, and nearest airport. Add custom airports to the selectable list at any time.
 - **Information** — Contact submits a support question with app/device diagnostics; Submissions downloads the published responses CSV and filters it to this package. Both need internet access.
 - **Message** — compose emails using contacts stored in People. Filter To and Cc recipient choices by business and location, and select Principle-business contacts separately (automatically appended to Cc). Tapping Send saves the composition to local message history and opens your system email client via a `mailto` link; Maintenance Manager never transmits emails directly or logs delivery. Tap saved history rows to delete.
 - **Application DB** — default startup tab. Manage local key/value records or import/export CSV for Equipment, Spare Parts, People, Business, Work Order, and Messages. Generate blank/example templates. Imports append records that match the selected table’s headers; check for duplicates. App metadata upload is available as a service function and requires the server endpoint to accept CSV POST requests.
-- **Help** — expandable, practical in-app guidance covering Getting started, Equipment, Spare Parts, Work Order, People and Business, Message, Application DB and CSV, Information, Settings, and Saved data & backup.
+- **Help** — expandable, practical in-app guidance covering Getting started, Equipment, Spare Parts, Work Order, People and Business, Message, Application DB and CSV, Information, Settings, and Saved data and backup.
 
 Use **Settings → Tab order** to reorder tabs by dragging handles; your tab arrangement is saved in device preferences. Select System, Dark, or Light appearance in Settings; appearance resets to Dark upon restarting.
 
@@ -41,7 +41,7 @@ Equipment, spare parts, people, businesses, work orders, message history, and Ap
   - `information_tabs.dart` — subtab coordinator hosting Contact and Submissions.
   - `message_tab.dart` — email composer with business filtering and persistent history.
   - `application_db_tab.dart` — key/value record editor and CSV import/export hub.
-  - `help_tab.dart` — expandable reference and user manual for all app features.
+  - `help_tab.dart` — expandable reference and user manual covering every tab and feature.
 - `lib/contact/` — Contact support form and online Submissions CSV viewer.
 - `lib/widgets/` — reusable tab headers, collapsible forms, responsive form/table layouts, and sortable data tables shared by management screens.
 - `assets/` — bundled component lists, airports, CSV samples, and the store icon.
@@ -67,7 +67,7 @@ Store listing copy is maintained in `store_listing/`:
 
 ## Version and platforms
 
-The app version is `0.1.85+86` (from `pubspec.yaml`); `scripts/bump-version.ps1` keeps the `msix_version` and Android version fields in step. Configured release tasks build Android (APK and app bundle), Web, and Windows; the Windows workflow also produces an MSIX package.
+The app version is `0.1.87+88` (from `pubspec.yaml`); `scripts/bump-version.ps1` keeps `msix_version`, the Android version fields, and `lib/app/app_metadata.dart` in step. Configured release tasks build Android (APK and app bundle), Web, and Windows; the Windows workflow also produces an MSIX package. Android release builds are signed with the release keystore referenced by `android/key.properties` (kept out of source control).
 
 ## Development
 

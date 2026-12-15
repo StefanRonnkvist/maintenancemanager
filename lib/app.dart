@@ -35,7 +35,7 @@ class _MaintenanceManagerAppState extends State<MaintenanceManagerApp> {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: 'maintgenance manager',
+    title: 'Maintenance Manager',
     theme: ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
       useMaterial3: true,
@@ -346,7 +346,7 @@ class _MainTabPageState extends State<MainTabPage>
         final fits = _requiredEqualWidth(context) <= available;
         return Scaffold(
           appBar: AppBar(
-            title: const Text('maintgenance manager'),
+            title: const Text('Maintenance Manager'),
             actions: [
               IconButton(
                 tooltip: 'Settings',
