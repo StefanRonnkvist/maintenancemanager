@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../services/csv_utils.dart';
+
 /// Downloads support submissions and displays entries for this app package.
 class SubmissionsCsvCardsView extends StatefulWidget {
   const SubmissionsCsvCardsView({
@@ -58,7 +60,7 @@ class _SubmissionsCsvCardsViewState extends State<SubmissionsCsvCardsView> {
     }
 
     final String csvText = utf8.decode(response.bodyBytes);
-    final List<List<String>> rows = _parseCsv(csvText);
+    final List<List<String>> rows = CsvUtils.parse(csvText);
 
     if (rows.isEmpty) {
       return const _CsvTableData(headers: <String>[], rows: <List<String>>[]);
@@ -88,67 +90,6 @@ class _SubmissionsCsvCardsViewState extends State<SubmissionsCsvCardsView> {
         .toList(growable: false);
 
     return _CsvTableData(headers: headers, rows: filteredRows);
-  }
-
-  /// Parses comma-separated rows, including quoted fields and escaped quotes.
-  ///
-  /// Both Unix and Windows line endings are accepted, and blank rows are ignored.
-  List<List<String>> _parseCsv(String input) {
-    final List<List<String>> rows = <List<String>>[];
-    final List<String> currentRow = <String>[];
-    final StringBuffer currentField = StringBuffer();
-    bool inQuotes = false;
-
-    int i = 0;
-    while (i < input.length) {
-      final String char = input[i];
-
-      if (char == '"') {
-        if (inQuotes && i + 1 < input.length && input[i + 1] == '"') {
-          currentField.write('"');
-          i += 2;
-          continue;
-        }
-
-        inQuotes = !inQuotes;
-        i += 1;
-        continue;
-      }
-
-      if (!inQuotes && char == ',') {
-        currentRow.add(currentField.toString());
-        currentField.clear();
-        i += 1;
-        continue;
-      }
-
-      if (!inQuotes && (char == '\n' || char == '\r')) {
-        currentRow.add(currentField.toString());
-        currentField.clear();
-
-        if (currentRow.any((String value) => value.isNotEmpty)) {
-          rows.add(List<String>.from(currentRow));
-        }
-        currentRow.clear();
-
-        if (char == '\r' && i + 1 < input.length && input[i + 1] == '\n') {
-          i += 2;
-        } else {
-          i += 1;
-        }
-        continue;
-      }
-
-      currentField.write(char);
-      i += 1;
-    }
-
-    currentRow.add(currentField.toString());
-    if (currentRow.any((String value) => value.isNotEmpty)) {
-      rows.add(List<String>.from(currentRow));
-    }
-
-    return rows;
   }
 
   /// Builds the shared empty/error state without exposing transport details.

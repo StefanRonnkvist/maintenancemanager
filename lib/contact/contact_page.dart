@@ -7,26 +7,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 /// Collects a support question and submits it with app/device diagnostics.
 class ContactPage extends StatefulWidget {
-  const ContactPage({
-    super.key,
-    required this.serverUri,
-    this.additionalHeaders = const {},
-    this.showAppBar = true,
-    this.wrapInScaffold = true,
-  });
+  const ContactPage({super.key, required this.serverUri});
 
   /// Endpoint the form is posted to.
   final Uri serverUri;
-
-  /// Extra HTTP headers sent with the submission.
-  final Map<String, String> additionalHeaders;
-
-  /// Whether to show a title bar above the form.
-  final bool showAppBar;
-
-  /// Whether the form builds its own [Scaffold]. The in-app Information tab
-  /// embeds it, so it passes false.
-  final bool wrapInScaffold;
 
   @override
   State<ContactPage> createState() => _ContactPageState();
@@ -199,7 +183,6 @@ class _ContactPageState extends State<ContactPage> {
               'Content-Type':
                   'application/x-www-form-urlencoded; charset=UTF-8',
               'Accept': 'text/html, text/plain, application/json, */*',
-              ...widget.additionalHeaders,
             },
             body: requestData,
           )
@@ -582,15 +565,6 @@ class _ContactPageState extends State<ContactPage> {
       ),
     );
 
-    if (!widget.wrapInScaffold) {
-      return content;
-    }
-
-    return Scaffold(
-      appBar: widget.showAppBar
-          ? AppBar(title: const Text('Contact Us'))
-          : null,
-      body: content,
-    );
+    return content;
   }
 }

@@ -11,9 +11,6 @@ import '../models/business_entry.dart';
 import '../services/csv_utils.dart';
 import '../services/local_record_store.dart';
 
-/// Backward-compatible alias for [ApplicationDbTab].
-typedef ApplicationDbPage = ApplicationDbTab;
-
 /// A lightweight persisted local database for application records and CSV tools.
 class ApplicationDbTab extends StatefulWidget {
   const ApplicationDbTab({super.key});

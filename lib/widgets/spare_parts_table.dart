@@ -7,14 +7,12 @@ class SparePartsTable extends StatelessWidget {
   const SparePartsTable({
     required this.records,
     required this.onRowTap,
-    this.showEmptyMessage = true,
     this.leadingColumnLabel,
     super.key,
   });
 
   final List<List<String>> records;
   final ValueChanged<int> onRowTap;
-  final bool showEmptyMessage;
   final String? leadingColumnLabel;
 
   static const _columns = [
@@ -32,30 +30,14 @@ class SparePartsTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final columns = [?leadingColumnLabel, ..._columns];
-    final table = SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: SortableDataTable(
-        showCheckboxColumn: false,
-        headingRowColor: WidgetStatePropertyAll(
-          Theme.of(context).colorScheme.surfaceContainerHighest,
-        ),
-        dataRowMinHeight: 52,
-        dataRowMaxHeight: 80,
-        columns: columns,
-        rows: records,
-        onRowSelected: onRowTap,
-      ),
-    );
-    if (records.isNotEmpty || !showEmptyMessage) return table;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        table,
-        const Padding(
-          padding: EdgeInsets.all(20),
-          child: Center(child: Text('No spare parts added yet.')),
-        ),
-      ],
+    return SortableDataTable(
+      showCheckboxColumn: false,
+      dataRowMinHeight: 52,
+      dataRowMaxHeight: 80,
+      columns: columns,
+      rows: records,
+      onRowSelected: onRowTap,
+      emptyMessage: 'No spare parts added yet.',
     );
   }
 }

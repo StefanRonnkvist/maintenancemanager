@@ -13,7 +13,7 @@ import 'tabs/spare_parts_tab.dart';
 import 'tabs/application_db_tab.dart';
 import 'tabs/message_tab.dart';
 import 'tabs/work_order_tab.dart';
-import 'widgets/app_tab_item.dart';
+import 'widgets/privacy_policy_tab.dart';
 
 /// Appearance choices exposed in the Settings bottom sheet.
 enum AppThemeMode { system, dark, light }
@@ -349,6 +349,11 @@ class _MainTabPageState extends State<MainTabPage>
             title: const Text('Maintenance Manager'),
             actions: [
               IconButton(
+                tooltip: 'Privacy Policy',
+                icon: const Icon(Icons.privacy_tip_outlined),
+                onPressed: () => showPrivacyPolicy(context),
+              ),
+              IconButton(
                 tooltip: 'Settings',
                 icon: const Icon(Icons.settings_outlined),
                 onPressed: _openSettings,
@@ -362,7 +367,7 @@ class _MainTabPageState extends State<MainTabPage>
               labelPadding: const EdgeInsets.symmetric(
                 horizontal: _tabPaddingPerSide,
               ),
-              tabs: _tabs.map((tab) => AppTabItem(tab: tab)).toList(),
+              tabs: _tabs.map((tab) => Tab(icon: Icon(tab.icon), text: tab.label)).toList(),
             ),
           ),
           body: _tabOrderLoaded

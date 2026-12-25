@@ -27,8 +27,6 @@ class InformationTabs extends StatelessWidget {
             children: [
               ContactPage(
                 serverUri: Uri.https('stefanronnkvist.com', '/contact'),
-                showAppBar: false,
-                wrapInScaffold: false,
               ),
               SubmissionsCsvCardsView(),
             ],

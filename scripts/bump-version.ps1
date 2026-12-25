@@ -89,19 +89,31 @@ $androidVersionCode = $build
 $msixVersion = "$major.$minor.$newPatch.$build"
 
 # Keep the app metadata copy of the version in step with pubspec.yaml.
+# The anchor is required: a silent miss here is how `appVersion` drifts.
 $appMetadataPath = Join-Path $root 'lib/app/app_metadata.dart'
-if (Test-Path $appMetadataPath) {
-    $metadataText = Get-Content -Path $appMetadataPath -Raw
-    $updatedMetadata = $metadataText -replace "const String appVersion = '[^']*';", "const String appVersion = '$androidVersionName+$androidVersionCode';"
-    if ($updatedMetadata -ne $metadataText) {
-        [System.IO.File]::WriteAllText($appMetadataPath, $updatedMetadata, (New-Object System.Text.UTF8Encoding($false)))
+$appVersionPattern = "(?m)^const\s+String\s+appVersion\s*=\s*'[^']*';"
+if (-not (Test-Path $appMetadataPath)) {
+    $metadataDirectory = Split-Path -Parent $appMetadataPath
+    if (-not (Test-Path $metadataDirectory)) {
+        New-Item -ItemType Directory -Path $metadataDirectory -Force | Out-Null
     }
+    $metadataText = "const String appVersion = '';"
+} else {
+    $metadataText = Get-Content -Path $appMetadataPath -Raw
+}
+if ($metadataText -notmatch $appVersionPattern) {
+    throw "Could not find the appVersion constant in $appMetadataPath"
+}
+$updatedMetadata = $metadataText -replace $appVersionPattern, "const String appVersion = '$androidVersionName+$androidVersionCode';"
+if ($updatedMetadata -ne $metadataText -or -not (Test-Path $appMetadataPath)) {
+    [System.IO.File]::WriteAllText($appMetadataPath, $updatedMetadata, (New-Object System.Text.UTF8Encoding($false)))
 }
 
 Write-Host "Flutter version: $androidVersionName+$androidVersionCode"
 Write-Host "Android versionName: $androidVersionName"
 Write-Host "Android versionCode: $androidVersionCode"
 Write-Host "MSIX version: $msixVersion"
+Write-Host "appVersion (lib/app/app_metadata.dart): $androidVersionName+$androidVersionCode"
 
 if (-not $NoGit) {
     $gitRoot = git -C $root rev-parse --show-toplevel 2>$null

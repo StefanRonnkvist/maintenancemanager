@@ -749,30 +749,24 @@ class _EquipmentTableState extends State<_EquipmentTable> {
       'Business Name',
       'Location Name',
     ];
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: SortableDataTable(
-        showCheckboxColumn: false,
-        headingRowColor: WidgetStatePropertyAll(
-          Theme.of(context).colorScheme.surfaceContainerHighest,
-        ),
-        dataRowMinHeight: 48,
-        sortColumnIndex: _sortColumnIndex,
-        sortAscending: _sortAscending,
-        columns: labels,
-        rows: [
-          for (final record in records)
-            [for (final key in fields) record.toJson()[key]?.toString() ?? ''],
-        ],
-        onRowSelected: (index) => widget.onRowTap(records[index]),
-        onColumnSort: _sort,
-        rowColors: [
-          for (final record in records)
-            identical(record, widget.selectedRecord)
-                ? Theme.of(context).colorScheme.primaryContainer
-                : null,
-        ],
-      ),
+    return SortableDataTable(
+      showCheckboxColumn: false,
+      dataRowMinHeight: 48,
+      sortColumnIndex: _sortColumnIndex,
+      sortAscending: _sortAscending,
+      columns: labels,
+      rows: [
+        for (final record in records)
+          [for (final key in fields) record.toJson()[key]?.toString() ?? ''],
+      ],
+      onRowSelected: (index) => widget.onRowTap(records[index]),
+      onColumnSort: _sort,
+      rowColors: [
+        for (final record in records)
+          identical(record, widget.selectedRecord)
+              ? Theme.of(context).colorScheme.primaryContainer
+              : null,
+      ],
     );
   }
 

@@ -76,30 +76,13 @@ class WorkOrderTable extends StatelessWidget {
       for (final record in records)
         [for (final (_, key) in _columns) _formatCell(record[key])],
     ];
-    final table = SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: SortableDataTable(
-        columns: [for (final (header, _) in _columns) header],
-        rows: tableRows,
-        onRowTap: (index) => onRowTap(records[index]),
-        headingRowColor: WidgetStatePropertyAll(
-          Theme.of(context).colorScheme.surfaceContainerHighest,
-        ),
-        dataRowMinHeight: 52,
-        dataRowMaxHeight: 64,
-      ),
-    );
-
-    if (records.isNotEmpty) return table;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        table,
-        const Padding(
-          padding: EdgeInsets.all(20),
-          child: Center(child: Text('No saved work orders yet.')),
-        ),
-      ],
+    return SortableDataTable(
+      columns: [for (final (header, _) in _columns) header],
+      rows: tableRows,
+      onRowTap: (index) => onRowTap(records[index]),
+      dataRowMinHeight: 52,
+      dataRowMaxHeight: 64,
+      emptyMessage: 'No saved work orders yet.',
     );
   }
 }

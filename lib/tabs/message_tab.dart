@@ -690,28 +690,22 @@ class _MessageTabState extends State<MessageTab> {
     ],
   );
 
-  Widget _messageTable(BuildContext context) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: SortableDataTable(
-      showCheckboxColumn: false,
-      headingRowColor: WidgetStatePropertyAll(
-        Theme.of(context).colorScheme.surfaceContainerHighest,
-      ),
-      columns: const ['Business', 'Location', 'To', 'Cc', 'Subject', 'Message'],
-      rows: [
-        for (final row in _messageRows)
-          [
-            row.business,
-            row.location,
-            row.to,
-            row.cc,
-            row.subject,
-            row.message,
-          ],
-      ],
-      onRowSelected: (index) => _deleteMessageRow(_messageRows[index]),
-      enableFiltering: false,
-    ),
+  Widget _messageTable(BuildContext context) => SortableDataTable(
+    showCheckboxColumn: false,
+    columns: const ['Business', 'Location', 'To', 'Cc', 'Subject', 'Message'],
+    rows: [
+      for (final row in _messageRows)
+        [
+          row.business,
+          row.location,
+          row.to,
+          row.cc,
+          row.subject,
+          row.message,
+        ],
+    ],
+    onRowSelected: (index) => _deleteMessageRow(_messageRows[index]),
+    enableFiltering: false,
   );
 
   @override

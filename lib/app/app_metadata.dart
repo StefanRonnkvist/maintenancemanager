@@ -2,8 +2,16 @@
 const String appName = 'Maintenance Manager';
 const String appPackageName = 'com.stefanronnkvist.maintenancemanager';
 const String appCompanyName = 'Stefan Ronnkvist';
+
+/// Person shown as the Programmer in the Privacy Policy tile (and reported
+/// with every build).
+const String appDeveloper = appCompanyName;
+
 const String appWebsite = 'https://stefanronnkvist.com';
-const String appVersion = '0.1.90+91';
+
+/// Version as published (`x.y.z+n`), kept in sync with `pubspec.yaml` by
+/// `scripts/bump-version.ps1`.
+const String appVersion = '0.1.91+92';
 
 /// Build date as `YYYY-MM-DD` for app-data reporting and diagnostics.
 ///
@@ -23,9 +31,13 @@ String resolveIsoBuildDate() {
 
 /// Returns the date the running binary was produced, formatted as
 /// `Month D, YYYY`. The build tooling stamps `BUILD_TIMESTAMP` when available;
-/// otherwise the current date is used.
+/// CI builds may also pass `--dart-define=BUILD_DATE=YYYY-MM-DD`; otherwise the
+/// current date is used.
 String resolveBuildDate() {
-  const stamp = String.fromEnvironment('BUILD_TIMESTAMP');
+  const stamp = String.fromEnvironment(
+    'BUILD_TIMESTAMP',
+    defaultValue: String.fromEnvironment('BUILD_DATE'),
+  );
   final parsed = stamp.isEmpty ? null : DateTime.tryParse(stamp);
   final date = parsed ?? DateTime.now();
   const months = <String>[

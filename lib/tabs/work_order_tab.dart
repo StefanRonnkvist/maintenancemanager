@@ -867,40 +867,34 @@ class _EquipmentSelectionTable extends StatelessWidget {
         if (records.isEmpty)
           const Text('No equipment matches the selected business and location.')
         else
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: SortableDataTable(
-              columns: fields,
-              rows: [
-                for (final record in records)
-                  [
-                    record.equipmentCategory,
-                    record.localName,
-                    record.localNumber,
-                    record.manufacturerName,
-                    record.equipmentName,
-                    record.equipmentModel,
-                    record.serialNumber,
-                  ],
-              ],
-              showCheckboxColumn: false,
-              enableFiltering: false,
-              onRowSelected: onRowSelected,
-              selectedRows: {
-                for (var index = 0; index < records.length; index++)
-                  if (_isSelected(records[index])) index,
-              },
-              rowColors: [
-                for (final record in records)
-                  if (_isSelected(record))
-                    Theme.of(context).colorScheme.primaryContainer
-                  else
-                    null,
-              ],
-              headingRowColor: WidgetStatePropertyAll(
-                Theme.of(context).colorScheme.surfaceContainerHighest,
-              ),
-            ),
+          SortableDataTable(
+            columns: fields,
+            rows: [
+              for (final record in records)
+                [
+                  record.equipmentCategory,
+                  record.localName,
+                  record.localNumber,
+                  record.manufacturerName,
+                  record.equipmentName,
+                  record.equipmentModel,
+                  record.serialNumber,
+                ],
+            ],
+            showCheckboxColumn: false,
+            enableFiltering: false,
+            onRowSelected: onRowSelected,
+            selectedRows: {
+              for (var index = 0; index < records.length; index++)
+                if (_isSelected(records[index])) index,
+            },
+            rowColors: [
+              for (final record in records)
+                if (_isSelected(record))
+                  Theme.of(context).colorScheme.primaryContainer
+                else
+                  null,
+            ],
           ),
       ],
     );
@@ -925,37 +919,31 @@ class _MatchingPeopleTable extends StatelessWidget {
         if (people.isEmpty)
           const Text('No people match the selected business and location.')
         else
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: SortableDataTable(
-              columns: const [
-                'Name',
-                'Title',
-                'Business Name',
-                'Location Name',
-                'Direct Phone',
-                'Extension',
-                'Cell Phone',
-                'eMail',
-              ],
-              rows: [
-                for (final person in people)
-                  [
-                    person.name,
-                    person.title,
-                    person.businessName,
-                    person.locationName,
-                    person.directPhone,
-                    person.directPhoneExtension,
-                    person.cellPhone,
-                    person.email,
-                  ],
-              ],
-              showCheckboxColumn: false,
-              headingRowColor: WidgetStatePropertyAll(
-                Theme.of(context).colorScheme.surfaceContainerHighest,
-              ),
-            ),
+          SortableDataTable(
+            columns: const [
+              'Name',
+              'Title',
+              'Business Name',
+              'Location Name',
+              'Direct Phone',
+              'Extension',
+              'Cell Phone',
+              'eMail',
+            ],
+            rows: [
+              for (final person in people)
+                [
+                  person.name,
+                  person.title,
+                  person.businessName,
+                  person.locationName,
+                  person.directPhone,
+                  person.directPhoneExtension,
+                  person.cellPhone,
+                  person.email,
+                ],
+            ],
+            showCheckboxColumn: false,
           ),
       ],
     );
@@ -980,19 +968,13 @@ class _PrinciplePeopleTable extends StatelessWidget {
         if (people.isEmpty)
           const Text('No people are associated with a Principle business.')
         else
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: SortableDataTable(
-              columns: const ['Name', 'Business Name', 'Business Location'],
-              rows: [
-                for (final person in people)
-                  [person.name, person.businessName, person.locationName],
-              ],
-              showCheckboxColumn: false,
-              headingRowColor: WidgetStatePropertyAll(
-                Theme.of(context).colorScheme.surfaceContainerHighest,
-              ),
-            ),
+          SortableDataTable(
+            columns: const ['Name', 'Business Name', 'Business Location'],
+            rows: [
+              for (final person in people)
+                [person.name, person.businessName, person.locationName],
+            ],
+            showCheckboxColumn: false,
           ),
       ],
     );

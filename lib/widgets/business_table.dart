@@ -122,36 +122,19 @@ class _SortableBusinessTable<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rows = [for (final entry in entries) values(entry)];
-    final table = SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: SortableDataTable(
-        showCheckboxColumn: false,
-        headingRowColor: WidgetStatePropertyAll(
-          Theme.of(context).colorScheme.surfaceContainerHighest,
-        ),
-        dataRowMinHeight: 48,
-        columns: columns,
-        rows: rows,
-        sortValues: rows,
-        onRowSelected: (index) => onRowTap(entries[index]),
-        rowColors: [
-          for (final entry in entries)
-            identical(entry, selectedEntry)
-                ? Theme.of(context).colorScheme.primaryContainer
-                : null,
-        ],
-      ),
-    );
-    if (entries.isNotEmpty) return table;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        table,
-        Padding(
-          padding: const EdgeInsets.all(20),
-          child: Center(child: Text(emptyMessage)),
-        ),
+    return SortableDataTable(
+      showCheckboxColumn: false,
+      dataRowMinHeight: 48,
+      columns: columns,
+      rows: rows,
+      onRowSelected: (index) => onRowTap(entries[index]),
+      rowColors: [
+        for (final entry in entries)
+          identical(entry, selectedEntry)
+              ? Theme.of(context).colorScheme.primaryContainer
+              : null,
       ],
+      emptyMessage: emptyMessage,
     );
   }
 }
