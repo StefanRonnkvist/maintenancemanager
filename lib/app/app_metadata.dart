@@ -11,7 +11,7 @@ const String appWebsite = 'https://stefanronnkvist.com';
 
 /// Version as published (`x.y.z+n`), kept in sync with `pubspec.yaml` by
 /// `scripts/bump-version.ps1`.
-const String appVersion = '0.1.91+92';
+const String appVersion = '0.1.92+93';
 
 /// Build date as `YYYY-MM-DD` for app-data reporting and diagnostics.
 ///
