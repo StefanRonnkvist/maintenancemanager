@@ -13,48 +13,48 @@ class HelpTab extends StatelessWidget {
           'Use the tabs along the top to move between Equipment, Spare Parts, Work Order, '
           'People, Business, Information, Message, Application DB, and Help. The tab bar shares '
           'space evenly and scrolls sideways when the screen is too narrow for every label. '
-          'Management forms start collapsed; tap a form header to expand or fold it. Tap a row '
-          'in any saved table to load it for editing. Open Settings (top-right gear) to pick '
-          'System, Dark, or Light appearance and to reorder tabs; the app always starts on '
-          'Application DB in Dark appearance, and custom tab order is saved on the device. '
-          'The Privacy Policy button next to Settings opens the policy in a dialog without '
-          'leaving the current tab.',
+          'Forms start collapsed; tap a form header to expand or fold it. Tap a row in a saved '
+          'table to load it for editing. Settings (top-right gear) sets System, Dark, or Light '
+          'appearance and the tab order: the app always starts on Application DB in Dark '
+          'appearance, and a custom tab order is saved on the device. The Privacy Policy button '
+          'next to Settings opens the policy in a dialog without leaving the current tab.',
     ),
     _HelpSection(
       title: 'Equipment',
       icon: Icons.precision_manufacturing_outlined,
       content:
           'Expand Add equipment to create records. Pick an equipment category and equipment name '
-          'from bundled lists, or type a custom value. Link each record to a saved business and one '
+          'from the bundled lists, or type a custom value. Link each record to a saved business and one '
           'of its locations, and record the local name and number, manufacturer, model, serial number, '
-          'maintenance manual, and publisher. Up to four optional subsections hold detailed notes. '
-          'Tap Add Equipment (or Update Equipment when editing) to save locally. Tap a row in the '
-          'equipment table to load its fields; sort any column and type in the filter row to narrow '
-          'the list.',
+          'maintenance manual, and publisher. Four optional subsections (Subsection 1-4), each with '
+          'the same fields, hold further details. Tap Add Equipment (or Update Equipment when '
+          'editing) to save locally. Tap a row in the equipment table to load its fields; sort any '
+          'column and type in the filter row to narrow the list.',
     ),
     _HelpSection(
       title: 'Spare Parts',
       icon: Icons.build_outlined,
       content:
           'Expand Add spare parts to enter OEM and vendor part numbers and descriptions, serial '
-          'numbers (comma or newline separated), stock quantity, and storage location. Pick a Vendor '
-          'name from your saved businesses marked Vendor, then one of that vendor\'s locations. Tap '
-          'a saved part to edit it; matching people at that vendor location appear in the form, and '
-          'tapping a contact opens Message with that person, a subject, and the part details '
-          'prefilled.',
+          'numbers (comma or newline separated), quantity in stock, and storage location. Pick a '
+          'Vendor name from your saved businesses marked Vendor, then one of that vendor\'s '
+          'locations. Tap a saved part to edit it; matching people at that vendor location appear in '
+          'the form, and tapping a contact opens Message with that person, a subject, and the part '
+          'details prefilled.',
     ),
     _HelpSection(
       title: 'Work Order',
       icon: Icons.assignment_outlined,
       content:
-          'Expand Work order details, then pick a saved business and one of its locations to show '
-          'the location\'s address, direct phone, and nearest airport. Select equipment at that '
-          'business and location, review on-site contacts and Principle-business people, choose a '
-          'component category and component, and enter notes. Save Work Order creates a numbered '
-          'local record. Open a row in Saved Work Orders or Completed Work Orders to edit, mark '
-          'complete, or reopen it. Print Work Order renders a PDF on your device and opens the '
-          'system print dialog (including Save as PDF) without sending data anywhere. Work orders '
-          'can also be exported or imported as CSV in Application DB.',
+          'Expand Work order details, then pick a saved business and one of its locations. '
+          'Location Address, Location Direct Phone Number, and Location Airports fill in from '
+          'that location. Equipment saved at the chosen business and location is listed for '
+          'selection; matching on-site people and people at Principle businesses are shown below, '
+          'choose a Component Category and Component, and enter Notes. Save Work Order creates a '
+          'numbered local record (DDMMYYYY-N). Open a row in Saved Work Orders or Completed Work '
+          'Orders to edit, print, mark complete, or reopen it. Print Work Order renders a PDF on '
+          'your device and opens the system print dialog (including Save as PDF) without sending '
+          'data anywhere. Work orders can also be exported or imported as CSV in Application DB.',
     ),
     _HelpSection(
       title: 'People and Business',
@@ -66,7 +66,8 @@ class HelpTab extends StatelessWidget {
           'direct phone, nearest airport, and up to four branch locations (each with its own name, '
           'address, direct phone, and nearest airport). Use Add Airport to add a new airport to the '
           'selectable list at any time. Saved people and businesses supply the options in '
-          'Equipment, Spare Parts, Work Order, and Message.',
+          'Equipment, Spare Parts, Work Order, and Message. Sort columns and use filter boxes to '
+          'find rows quickly; tap a row to load it for editing.',
     ),
     _HelpSection(
       title: 'Message',
@@ -83,17 +84,17 @@ class HelpTab extends StatelessWidget {
       title: 'Application DB and CSV',
       icon: Icons.table_view_outlined,
       content:
-          'Application DB opens first on startup. Local application records hold arbitrary '
-          'key/value entries (name/key and value) that you can add, edit, and delete. Use the Table '
-          'selector to choose Equipment, Spare Parts, People, Business, Work Order, or Messages for '
-          'CSV import and export. Use the example template or blank template buttons to see the '
-          'expected column schema for the selected table. Imports require headers that match that '
-          'template, and valid rows are added above existing records; review your CSV to avoid '
-          'duplicates. On Web, CSV export opens the browser share sheet; on desktop and mobile, it '
-          'opens the system save dialog. On startup the app reports its app identity and build '
-          'metadata (developer name, app name, package name, build date) to the developer website; it '
-          'never sends your locally stored records. Use the delete-all buttons with care: deletions '
-          'cannot be undone.',
+          'Application DB opens first on startup. The Local application records list holds '
+          'key/value entries (Name / key and Value). The Table selector chooses Equipment, Spare '
+          'Parts, People, Business, Work Order, or Messages for the CSV actions: Import CSV, Export '
+          'CSV, Share example CSV template, Share blank CSV template, and Delete all records in '
+          'selected table, plus Delete all application records for the key/value list. Imports '
+          'require headers that match that table\'s template and add valid rows above '
+          'existing records; review your CSV to avoid duplicates. On Web, CSV export opens the '
+          'browser share sheet; on desktop and mobile, it opens the system save dialog. On startup '
+          'the app reports its app identity and build metadata (developer name, app name, package '
+          'name, build date) to the developer website; it never sends your locally stored records. '
+          'Deletions cannot be undone.',
     ),
     _HelpSection(
       title: 'Information',
@@ -122,7 +123,7 @@ class HelpTab extends StatelessWidget {
           'Open the Settings bottom sheet from the gear icon in the top-right app bar. Pick System, '
           'Dark, or Light appearance; the app starts in Dark. In Tab order, drag a tab\'s handle to '
           'rearrange navigation. Custom tab order is saved in local device preferences and persists '
-          'across restarts; the app still opens on Application DB.'
+          'across restarts; the app still opens on Application DB.',
     ),
     _HelpSection(
       title: 'Saved data and backup',

@@ -5,13 +5,13 @@ import 'models/app_tab.dart';
 import 'models/business_entry.dart';
 import 'models/spare_part_record.dart';
 import 'services/local_record_store.dart';
-import 'tabs/business_tab.dart';
-import 'tabs/information_tabs.dart';
-import 'tabs/help_tab.dart';
-import 'tabs/equipment_tab.dart';
-import 'tabs/spare_parts_tab.dart';
 import 'tabs/application_db_tab.dart';
+import 'tabs/business_tab.dart';
+import 'tabs/equipment_tab.dart';
+import 'tabs/help_tab.dart';
+import 'tabs/information_tabs.dart';
 import 'tabs/message_tab.dart';
+import 'tabs/spare_parts_tab.dart';
 import 'tabs/work_order_tab.dart';
 import 'widgets/privacy_policy_tab.dart';
 
@@ -367,7 +367,10 @@ class _MainTabPageState extends State<MainTabPage>
               labelPadding: const EdgeInsets.symmetric(
                 horizontal: _tabPaddingPerSide,
               ),
-              tabs: _tabs.map((tab) => Tab(icon: Icon(tab.icon), text: tab.label)).toList(),
+              tabs: [
+                for (final tab in _tabs)
+                  Tab(icon: Icon(tab.icon), text: tab.label),
+              ],
             ),
           ),
           body: _tabOrderLoaded

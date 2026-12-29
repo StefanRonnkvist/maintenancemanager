@@ -403,16 +403,30 @@ class _WorkOrderTabState extends State<WorkOrderTab> {
     });
   }
 
-  Future<void> _saveCurrentWorkOrder() async {
+  /// Builds the next `DDMMYYYY-N` work order number from the saved records.
+  String _nextWorkOrderNumber() {
     final now = DateTime.now();
     final date =
         '${now.day.toString().padLeft(2, '0')}'
         '${now.month.toString().padLeft(2, '0')}'
         '${now.year.toString().padLeft(4, '0')}';
-    final sequence = _records.length + 1;
+    return '$date-${_records.length + 1}';
+  }
+
+  /// Snapshot of a contact stored inside a work order's JSON columns.
+  Map<String, String> _contactJson(BusinessEntry person) => {
+    'name': person.name,
+    'title': person.title,
+    'directPhone': person.directPhone,
+    'directPhoneExtension': person.directPhoneExtension,
+    'cellPhone': person.cellPhone,
+    'email': person.email,
+  };
+
+  Future<void> _saveCurrentWorkOrder() async {
     final record = <String, dynamic>{
       'workOrderNumber':
-          _editingRecord?['workOrderNumber'] ?? '$date-$sequence',
+          _editingRecord?['workOrderNumber'] ?? _nextWorkOrderNumber(),
       'businessName': _businessNameController.text.trim(),
       'locationName': _locationNameController.text.trim(),
       'locationAddress': _locationAddressController.text.trim(),
@@ -423,32 +437,11 @@ class _WorkOrderTabState extends State<WorkOrderTab> {
         for (final equipment in _selectedEquipmentRecords) equipment.toJson(),
       ],
       'sparePartsNeeded': _editingRecord?['sparePartsNeeded'] ?? const [],
-
       'matchingPeople': jsonEncode([
-        for (final person in _matchingPeople)
-          {
-            'name': person.name,
-            'title': person.title,
-            //'businessName': person.businessName,
-            //'locationName': person.locationName,
-            'directPhone': person.directPhone,
-            'directPhoneExtension': person.directPhoneExtension,
-            'cellPhone': person.cellPhone,
-            'email': person.email,
-          },
+        for (final person in _matchingPeople) _contactJson(person),
       ]),
       'principlePeople': jsonEncode([
-        for (final person in _principlePeople)
-          {
-            'name': person.name,
-            'title': person.title,
-            //'businessName': person.businessName,
-            //'locationName': person.locationName,
-            'directPhone': person.directPhone,
-            'directPhoneExtension': person.directPhoneExtension,
-            'cellPhone': person.cellPhone,
-            'email': person.email,
-          },
+        for (final person in _principlePeople) _contactJson(person),
       ]),
       'componentCategory': _selectedComponentCategory ?? '',
       'component': _selectedComponent ?? '',

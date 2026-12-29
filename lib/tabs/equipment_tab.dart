@@ -261,6 +261,10 @@ class _EquipmentTabState extends State<EquipmentTab> {
 
   /// Builds a record from the form, then appends and persists it.
   void _addEquipment() {
+    final subsectionValues = [
+      for (final controllers in _subsectionControllers)
+        [for (final controller in controllers) controller.text.trim()],
+    ];
     final record = EquipmentRecord(
       businessName: _selectedBusinessName ?? _businessNameController.text.trim(),
       locationName: _selectedLocationName ?? _locationNameController.text.trim(),
@@ -273,38 +277,38 @@ class _EquipmentTabState extends State<EquipmentTab> {
       serialNumber: _serialNumberController.text.trim(),
       maintenanceManual: _maintenanceManualController.text.trim(),
       publisher: _publisherController.text.trim(),
-      subsection1LocalName: _subsectionControllers[0][0].text.trim(),
-      subsection1LocalNumber: _subsectionControllers[0][1].text.trim(),
-      subsection1ManufacturerName: _subsectionControllers[0][2].text.trim(),
-      subsection1EquipmentName: _subsectionControllers[0][3].text.trim(),
-      subsection1EquipmentModel: _subsectionControllers[0][4].text.trim(),
-      subsection1SerialNumber: _subsectionControllers[0][5].text.trim(),
-      subsection1MaintenanceManual: _subsectionControllers[0][6].text.trim(),
-      subsection1Publisher: _subsectionControllers[0][7].text.trim(),
-      subsection2LocalName: _subsectionControllers[1][0].text.trim(),
-      subsection2LocalNumber: _subsectionControllers[1][1].text.trim(),
-      subsection2ManufacturerName: _subsectionControllers[1][2].text.trim(),
-      subsection2EquipmentName: _subsectionControllers[1][3].text.trim(),
-      subsection2EquipmentModel: _subsectionControllers[1][4].text.trim(),
-      subsection2SerialNumber: _subsectionControllers[1][5].text.trim(),
-      subsection2MaintenanceManual: _subsectionControllers[1][6].text.trim(),
-      subsection2Publisher: _subsectionControllers[1][7].text.trim(),
-      subsection3LocalName: _subsectionControllers[2][0].text.trim(),
-      subsection3LocalNumber: _subsectionControllers[2][1].text.trim(),
-      subsection3ManufacturerName: _subsectionControllers[2][2].text.trim(),
-      subsection3EquipmentName: _subsectionControllers[2][3].text.trim(),
-      subsection3EquipmentModel: _subsectionControllers[2][4].text.trim(),
-      subsection3SerialNumber: _subsectionControllers[2][5].text.trim(),
-      subsection3MaintenanceManual: _subsectionControllers[2][6].text.trim(),
-      subsection3Publisher: _subsectionControllers[2][7].text.trim(),
-      subsection4LocalName: _subsectionControllers[3][0].text.trim(),
-      subsection4LocalNumber: _subsectionControllers[3][1].text.trim(),
-      subsection4ManufacturerName: _subsectionControllers[3][2].text.trim(),
-      subsection4EquipmentName: _subsectionControllers[3][3].text.trim(),
-      subsection4EquipmentModel: _subsectionControllers[3][4].text.trim(),
-      subsection4SerialNumber: _subsectionControllers[3][5].text.trim(),
-      subsection4MaintenanceManual: _subsectionControllers[3][6].text.trim(),
-      subsection4Publisher: _subsectionControllers[3][7].text.trim(),
+      subsection1LocalName: subsectionValues[0][0],
+      subsection1LocalNumber: subsectionValues[0][1],
+      subsection1ManufacturerName: subsectionValues[0][2],
+      subsection1EquipmentName: subsectionValues[0][3],
+      subsection1EquipmentModel: subsectionValues[0][4],
+      subsection1SerialNumber: subsectionValues[0][5],
+      subsection1MaintenanceManual: subsectionValues[0][6],
+      subsection1Publisher: subsectionValues[0][7],
+      subsection2LocalName: subsectionValues[1][0],
+      subsection2LocalNumber: subsectionValues[1][1],
+      subsection2ManufacturerName: subsectionValues[1][2],
+      subsection2EquipmentName: subsectionValues[1][3],
+      subsection2EquipmentModel: subsectionValues[1][4],
+      subsection2SerialNumber: subsectionValues[1][5],
+      subsection2MaintenanceManual: subsectionValues[1][6],
+      subsection2Publisher: subsectionValues[1][7],
+      subsection3LocalName: subsectionValues[2][0],
+      subsection3LocalNumber: subsectionValues[2][1],
+      subsection3ManufacturerName: subsectionValues[2][2],
+      subsection3EquipmentName: subsectionValues[2][3],
+      subsection3EquipmentModel: subsectionValues[2][4],
+      subsection3SerialNumber: subsectionValues[2][5],
+      subsection3MaintenanceManual: subsectionValues[2][6],
+      subsection3Publisher: subsectionValues[2][7],
+      subsection4LocalName: subsectionValues[3][0],
+      subsection4LocalNumber: subsectionValues[3][1],
+      subsection4ManufacturerName: subsectionValues[3][2],
+      subsection4EquipmentName: subsectionValues[3][3],
+      subsection4EquipmentModel: subsectionValues[3][4],
+      subsection4SerialNumber: subsectionValues[3][5],
+      subsection4MaintenanceManual: subsectionValues[3][6],
+      subsection4Publisher: subsectionValues[3][7],
     );
 
     if (record.toJson().values.every((value) => value == '')) {
@@ -321,21 +325,21 @@ class _EquipmentTabState extends State<EquipmentTab> {
       _selectedRecord = null;
       _selectedBusinessName = null;
       _selectedLocationName = null;
-      _localNameController.clear();
-      _localNumberController.clear();
-      _manufacturerNameController.clear();
-      _equipmentNameController.clear();
-      _equipmentModelController.clear();
-      _serialNumberController.clear();
-      _maintenanceManualController.clear();
-      _publisherController.clear();
-      _categoryController.clear();
-      _businessNameController.clear();
-      _locationNameController.clear();
-      for (final subsection in _subsectionControllers) {
-        for (final controller in subsection) {
-          controller.clear();
-        }
+      for (final controller in [
+        _localNameController,
+        _localNumberController,
+        _manufacturerNameController,
+        _equipmentNameController,
+        _equipmentModelController,
+        _serialNumberController,
+        _maintenanceManualController,
+        _publisherController,
+        _categoryController,
+        _businessNameController,
+        _locationNameController,
+        for (final subsection in _subsectionControllers) ...subsection,
+      ]) {
+        controller.clear();
       }
     });
     _persistRecords();

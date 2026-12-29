@@ -1,8 +1,10 @@
 name: maintenancemanager
 # Multiplatform Flutter app for managing maintenance records locally.
+# Runs on Android, Web, and Windows (Android APK/app bundle, Web, Windows and MSIX release tasks).
 description: "Organize maintenance equipment, spare parts, contacts, businesses, work orders, and local records with CSV backup tools."
 publish_to: 'none'
-version: 0.1.93+94
+# Keep in step with `msix_config: / msix_version:`; `scripts/bump-version.ps1` updates both.
+version: 0.1.94+95
 
 environment:
   sdk: ^3.13.4
@@ -10,19 +12,19 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # Select CSV files and choose paths for database exports/templates.
+  # Select CSV files for import and pick paths for exported CSV/templates.
   file_picker: ^10.3.3
-  # Startup app-data report, support contact form, and published submissions CSV.
+  # Internet endpoints: startup app-data report, Contact POST, published submissions CSV.
   http: ^1.5.0
-  # Windows MSIX packaging; consumed by the msix_config block below.
+  # Windows MSIX packaging (build-time tooling at the root project; configured below).
   msix: ^3.18.0
-  # Read package name and version for support requests and submissions.
+  # Read package name, version, and build number for support requests and diagnostics.
   package_info_plus: ^9.0.0
   # Persist app records as JSON in local device preferences.
   shared_preferences: ^2.5.3
-  # Share CSV exports on Web through the browser share sheet.
+  # Share CSV exports/templates through the browser share sheet.
   share_plus: ^12.0.1
-  # Open mailto links for composed messages in the system email app.
+  # Open `mailto` links in the system email app and hand off email compositions.
   url_launcher: ^6.3.2
   # Render work orders to PDF for on-device printing.
   pdf: ^3.13.1
@@ -38,7 +40,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # Bundled lookup lists read by the forms, plus the store icon.
+  # Bundled files read at runtime: airport picker, equipment/component pickers, and the store icon.
+  # Sample record CSVs in assets/ are kept for reference only and intentionally not listed here.
   assets:
     - assets/airports.csv
     - assets/components.csv
@@ -46,4 +49,4 @@ flutter:
 
 msix_config:
   # Keep in step with `version:` above; scripts/bump-version.ps1 updates both.
-  msix_version: 0.1.93.94
+  msix_version: 0.1.94.95

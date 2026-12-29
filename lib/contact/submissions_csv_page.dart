@@ -10,7 +10,7 @@ import '../services/csv_utils.dart';
 class SubmissionsCsvCardsView extends StatefulWidget {
   const SubmissionsCsvCardsView({
     super.key,
-    this.csvUrl = 'https://stefanronnkvist.com/submissions.csv',
+    this.csvUrl = 'https://stefanronnkvist.com/contact.php',
   });
 
   /// Address of the CSV file that holds every submission and its response.

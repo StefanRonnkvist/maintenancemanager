@@ -65,27 +65,26 @@ class _ApplicationDbTabState extends State<ApplicationDbTab> {
       }
       for (final entry in _managedStores.entries) {
         _managedRecords[entry.key] = await LocalRecordStore.read(entry.value);
-        // Backfill columns so older records export with the current schema.
-        if (entry.key == 'Equipment' || entry.key == 'Work Order') {
-          final storedRecords = _managedRecords[entry.key]!;
-          var changed = false;
-          for (final record in storedRecords) {
-            for (final field in _columnsFor(entry.key)) {
-              if (!record.containsKey(field)) {
-                record[field] = switch (field) {
-                  'equipmentSelected' ||
-                  'matchingPeople' ||
-                  'principlePeople' ||
-                  'sparePartsNeeded' => <Map<String, dynamic>>[],
-                  _ => '',
-                };
-                changed = true;
-              }
-            }
+      }
+      // Backfill columns so older records export with the current schema.
+      for (final table in ['Equipment', 'Work Order']) {
+        final storedRecords = _managedRecords[table]!;
+        var changed = false;
+        for (final record in storedRecords) {
+          for (final field in _columnsFor(table)) {
+            if (record.containsKey(field)) continue;
+            record[field] = switch (field) {
+              'equipmentSelected' ||
+              'matchingPeople' ||
+              'principlePeople' ||
+              'sparePartsNeeded' => <Map<String, dynamic>>[],
+              _ => '',
+            };
+            changed = true;
           }
-          if (changed) {
-            await LocalRecordStore.write(entry.value, storedRecords);
-          }
+        }
+        if (changed) {
+          await LocalRecordStore.write(_managedStores[table]!, storedRecords);
         }
       }
     } catch (error) {

@@ -5,9 +5,6 @@ import '../app/app_metadata.dart';
 /// Endpoint that receives this app's build metadata.
 const String appDataEndpoint = 'https://stefanronnkvist.com/appdata.php';
 
-/// Developer name reported with every build.
-const String appDeveloper = appCompanyName;
-
 /// Returns a full reverse-DNS id, rejecting placeholders such as com.example.*.
 String resolveFullPackageName(String candidate) {
   final trimmed = candidate.trim();
